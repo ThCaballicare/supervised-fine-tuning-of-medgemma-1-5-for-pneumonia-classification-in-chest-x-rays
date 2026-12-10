@@ -46,7 +46,7 @@ A literatura destaca o uso de aceleradores de alto desempenho, como a GPU **NVID
 
 ### Hardware de Borda e Aceleradores Locais (Edge Devices)
 
-O kit de desenvolvimento **NVIDIA Jetson Orin Nano**, sob limites estritos de energia de **15 W**, e o **Jetson AGX Orin** são documentados como plataformas de referência para implantação física _offline_ e real de inteligência artificial clínica em unidades remotas.
+O kit de desenvolvimento **NVIDIA Jetson Orin Nano**, sob limite de energia de **25 W (MAXN_SUPER)** com `jetson_clocks`, e o **Jetson AGX Orin** são documentados como plataformas de referência para implantação física _offline_ e real de inteligência artificial clínica em unidades remotas.
 
 ---
 

@@ -1,5 +1,10 @@
-Subconjunto,Num_Exames,Proporcao_Percentual,Achados_Radiologicos
-Pneumonia Confirmada,148,"36,1%","Consolidação, opacidade alveolar, broncograma aéreo"
-Controle Normal,162,"39,5%","Campos pleuropulmonares limpos, sem consolidações"
-Outras Patologias (Derrame/Pneumotórax),100,"24,4%","Apagamento do seno costofrênico, linha pleural estriada"
-Total BRAX Test Subset,410,"100,0%",Validação de transferência clínica em laudos em Português
+Categoria,Exames,Pacientes,Observacao
+Positivo (pneumonia 1.0),201,100,100 pacientes amostrados (todas as suas PNGs validas)
+Negativo limpo (0.0),40,21,100% dos negativos validos
+Total teste Fase 1,241,121,"Razao 5,025:1 | seed 3407 | BRAX v1.1.0"
+Projeção AP,49,—,37 positivos / 12 negativos
+Projeção L,59,—,48 positivos / 11 negativos
+Projeção PA,42,—,36 positivos / 6 negativos
+Projeção RL,11,—,7 positivos / 4 negativos
+Projeção n/d,80,—,73 positivos / 7 negativos
+Blacklist Fase 2 (SFT),—,402,PatientIDs excluidos do fine-tuning

@@ -42,7 +42,7 @@ A pasta `templates/` desempenha um papel central na governança de dados do repo
   * `fine_tuning`: Método de ajuste fino (ex.: QLoRA, LoRA, Full).
   * `quantization`: Esquema de quantização (ex.: AWQ, PTQ 4-bit NF4, GGUF Q4_K_M).
   * `edge_computing`: Indicador de execução em borda (`Sim`/`Não`/`Híbrido`).
-  * `hardware`: Plataforma de hardware (ex.: NVIDIA Jetson Orin Nano 15W, RTX 4090).
+  * `hardware`: Plataforma de hardware (ex.: NVIDIA Jetson Orin Nano 25W, RTX 4090).
   * `inference_framework`: Framework de inferência (ex.: `llama.cpp`, vLLM, Ollama).
   * `evaluation_metrics`: Métricas de avaliação (ex.: F1-score, RadGraph F1, VRAM, Latência).
   * `main_results`: Resultados quantitativos e achados principais.

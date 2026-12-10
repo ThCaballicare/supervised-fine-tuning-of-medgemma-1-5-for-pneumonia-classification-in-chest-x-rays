@@ -49,7 +49,7 @@ Bases de Dados Consultadas (PubMed, arXiv, IEEE, Scholar, ACM)
 Referencial da Dissertação (Suporte Teórico)   Referencial do Sistema (Suporte Técnico)
 [N_f1 = 53 artigos]                          [N_f2 = 2 artigos]
 - Baselines Clínicas (BRAX, MIMIC, etc.)     - Otimização AWQ & GGUF
-- Engenharia de Prompt (CoT/Reason-Summarize)- Telemetria física no Jetson Nano a 15W
+- Engenharia de Prompt (CoT/Reason-Summarize)- Telemetria física no Jetson Orin Nano a 25 W
 - Calibração & Ausência de Alucinações        - Dequantização via llama.cpp (C++ nativo)
 ```
 

@@ -52,7 +52,7 @@ docs/ (Artigo Final / Dissertação)
 Os artefatos mantidos em `results/` fornecem a sustentação empírica para responder às três Perguntas de Pesquisa do projeto:
 
 * **RQ1 — Acurácia Clínica no Dataset BRAX ($N_{f1} = 53$ estudos de suporte teórico):** Avaliação do MedGemma 1.5 4B adaptado para laudos radiológicos no dataset brasileiro do Hospital Albert Einstein, medindo métricas anatômicas baseadas em grafos (RadGraph F1, CheXbert F1 e GREEN Metric).
-* **RQ2 — Engenharia de Borda e Telemetria ($N_{f2} = 2$ estudos de suporte técnico):** Desempenho físico do modelo quantizado (AWQ 4-bit e GGUF `Q4_K_M`) embarcado na placa NVIDIA Jetson Orin Nano (8 GB VRAM) sob perfil energéticamente restrito de **15W** via `llama.cpp` (pegada de VRAM de 5,6 GB, vazão de 12–15 tokens/s e latência TTFT < 1,2s).
+* **RQ2 — Engenharia de Borda e Telemetria ($N_{f2} = 2$ estudos de suporte técnico):** Desempenho físico do modelo quantizado (AWQ 4-bit e GGUF `Q4_K_M`) embarcado na placa NVIDIA Jetson Orin Nano (8 GB VRAM) sob perfil energéticamente restrito de **25 W (MAXN_SUPER) + jetson_clocks** via `llama.cpp` (pegada de VRAM de 5,3–5,5 GB, vazão de decode ~20 tokens/s e TTFT mediano 8–10 s).
 * **RQ3 — Engenharia de Prompt e Mitigação de Alucinações:** Avaliação de prompts estruturados *Reason-then-Summarize* sob Cadeia de Pensamento (CoT) com delimitadores `<think> ... </think>` e `<answer> ... </answer>`.
 
 ---

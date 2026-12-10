@@ -32,7 +32,7 @@ Para cada estudo do corpus final ($N_f = 55$), o formulário de extração mapei
 | **Arquitetura do Modelo**       | `model` (MedGemma, CheXagent, RadVLM), `model_family` (Gemma, Llama, ViT), `vision_language` (MedSigLIP, CLIP, EVA)                               |
 | **Tarefa Clínica e Treino**     | `task` (triagem de pneumonia, report generation, VQA), `training_strategy` (SFT, zero-shot, RLHF), `fine_tuning` (QLoRA, LoRA, Full)              |
 | **Otimização e Compressão**     | `quantization` (AWQ, PTQ 4-bit NF4, GGUF Q4_K_M)                                                                                                  |
-| **Ambiente de Borda (Edge)**    | `edge_computing` (sim, não, híbrido), `hardware` (NVIDIA Jetson Orin Nano 15W, RTX 4090, A100), `inference_framework` (`llama.cpp`, vLLM, Ollama) |
+| **Ambiente de Borda (Edge)**    | `edge_computing` (sim, não, híbrido), `hardware` (NVIDIA Jetson Orin Nano 25W, RTX 4090, A100), `inference_framework` (`llama.cpp`, vLLM, Ollama) |
 | **Métricas e Desempenho**       | `evaluation_metrics` (F1-score, RadGraph F1, ROUGE-L, Latência, VRAM), `main_results` (desempenho quantitativo)                                   |
 | **Avaliação Crítica e Síntese** | `limitations` (viés de dataset, gargalo de memória), `relevance_to_review` (dissertação vs. sistema), `notes`                                     |
 

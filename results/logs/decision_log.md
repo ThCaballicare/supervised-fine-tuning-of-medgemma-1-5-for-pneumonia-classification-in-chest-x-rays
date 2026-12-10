@@ -15,7 +15,7 @@ Este documento registra as decisões formais tomadas durante a concepção, cond
 ### `DEC-002` — Fixação do Target de Hardware Edge e Perfil Energético
 * **Data:** 12/09/2026
 * **Contexto:** Diversidade de dispositivos de borda na literatura (Raspberry Pi, Jetson Nano, Smartphones).
-* **Decisão:** Padronizar os testes experimentais e a análise do sistema na plataforma **NVIDIA Jetson Orin Nano (8 GB VRAM)** sob restrição estrita de energia (**15W**) e motor `llama.cpp`.
+* **Decisão:** Padronizar os testes experimentais e a análise do sistema na plataforma **NVIDIA Jetson Orin Nano (8 GB VRAM)** sob restrição estrita de energia (**25 W MAXN_SUPER + jetson_clocks**) e motor `llama.cpp`.
 * **Impacto:** Estabelece um baseline realista e replicável para ambientes hospitalares e radiologia de campo sem conectividade com a nuvem.
 
 ### `DEC-003` — Seleção do Dataset BRAX para Validação Diagnóstica

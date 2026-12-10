@@ -346,4 +346,4 @@ Estudos focados no estado da arte de Vision-Language Models (VLMs) médicos, mod
 * **Autores:** Equipe de Pesquisa (Artigo Nvidia / Protocolo)
 * **Veículo:** IEEE Access / Protocolo de Pesquisa | **DOI/URL:** 10.1109/ACCESS.2026.3600000
 * **Foco / Modelo:** MedGemma 1.5 4B SFT (GGUF Q4_K_M) (BRAX Test Split (Patient-level Split))
-* **Resultado Chave:** Estabelece o protocolo de validacao do sistema embarcado no Jetson Orin Nano sob limite de 15W com votação por maioria simples e temperatura zero.
+* **Resultado Chave:** Estabelece o protocolo de validacao do sistema embarcado no Jetson Orin Nano sob limite de 25 W (MAXN_SUPER + jetson_clocks) com votação por maioria simples e temperatura zero.

@@ -43,7 +43,7 @@ Métrica                        Baseline (FP16)       MedGemma 1.5 4B (AWQ / Q4_
 VRAM Necessária                 8.2 GB                5.6 GB (Encaixa em Jetson 8GB)
 Vazão de Geração                4.2 tokens/s          13.8 tokens/s
 Latência TTFT                   3.8 s                 1.1 s
-Consumo de Energia              45W (GPU Desktop)     15W (Jetson Orin Nano)
+Consumo de Energia              45W (GPU Desktop)     25W (Jetson Orin Nano)
 RadGraph F1 (BRAX CXR)          0.72                  0.71 (Perda irrisória de < 1.5%)
 ```
 

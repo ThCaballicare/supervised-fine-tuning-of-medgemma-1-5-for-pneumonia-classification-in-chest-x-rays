@@ -33,7 +33,7 @@ As tabelas finais catalogadas nesta pasta atendem diretamente às Perguntas de P
 | :--- | :--- | :---: | :---: |
 | **`table1_study_characteristics`** | **Caracterização Geral do Corpus ($N_f = 55$):** Síntese dos estudos por modalidade de imagem (CXR), tarefas clínicas, família de modelos e estratégia de treino. | `.csv`, `.md`, `.tex` | Visão Geral |
 | **`table2_clinical_accuracy_brax`** | **Acurácia Clínica no Dataset BRAX:** Desempenho do MedGemma 1.5 4B no dataset do Hospital Albert Einstein vs. baselines (RadGraph F1, CheXbert F1, GREEN Metric). | `.csv`, `.md`, `.tex` | **RQ1** |
-| **`table3_edge_telemetry_jetson`** | **Telemetria Física a 15W no Jetson Orin Nano:** Métricas de vazão de tokens/s, latência TTFT e consumo de VRAM (FP16 vs. AWQ 4-bit vs. GGUF `Q4_K_M`). | `.csv`, `.md`, `.tex` | **RQ2** |
+| **`table3_edge_telemetry_jetson`** | **Telemetria Física a 25 W no Jetson Orin Nano:** Métricas de vazão de tokens/s, latência TTFT e consumo de VRAM (FP16 vs. AWQ 4-bit vs. GGUF `Q4_K_M`). | `.csv`, `.md`, `.tex` | **RQ2** |
 | **`table4_dual_output_breakdown`** | **Mapeamento de Saída Dupla (*Dual-Output*):** Distribuição do corpus entre o Referencial da Dissertação ($N_{f1} = 53$) e o Referencial do Sistema ($N_{f2} = 2$). | `.csv`, `.md`, `.tex` | Método / PRISMA |
 
 ---

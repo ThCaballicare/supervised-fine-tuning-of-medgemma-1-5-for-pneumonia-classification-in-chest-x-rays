@@ -27,7 +27,7 @@ Este documento compila os materiais auxiliares, dicionários de dados expandidos
 | `fine_tuning` | String | QLoRA, LoRA, Full Fine-Tuning | Método de ajuste fino de parâmetros. |
 | `quantization` | String | AWQ, PTQ 4-bit, GGUF Q4_K_M, INT8 | Técnica de compressão de precisão numérica. |
 | `edge_computing` | Booleano | Sim, Não, Híbrido | Presença de testes em hardware de borda. |
-| `hardware` | String | Jetson Orin Nano 15W, RTX 4090, A100 | Equipamento físico de execução. |
+| `hardware` | String | Jetson Orin Nano 25W, RTX 4090, A100 | Equipamento físico de execução. |
 | `inference_framework` | String | `llama.cpp`, vLLM, Ollama, TensorRT-LLM | Runtime/engine de execução do modelo. |
 | `evaluation_metrics` | String | F1-score, RadGraph F1, Latência, VRAM | Métricas quantitativas de desempenho. |
 | `main_results` | String | Resumo dos achados numéricos | Resultados quantitativos alcançados. |

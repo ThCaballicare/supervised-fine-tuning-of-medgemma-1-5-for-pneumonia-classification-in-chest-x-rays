@@ -33,3 +33,6 @@ Thumbs.db
 *.toc
 *.out
 *.synctex.gz
+
+# Ambiente virtual local (nao versionado)
+analysis/scripts/venv/

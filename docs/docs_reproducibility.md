@@ -66,3 +66,25 @@ python bibliography/scripts/compile_bibliography.py
 # Re-compila a matriz de extração extracted_data.csv e o log
 python extraction/scripts/compile_extraction.py
 ```
+
+
+---
+
+## 4. Reprodutibilidade do Benchmark da Fase 1 (Validação Técnica)
+
+A validação física do sistema (MedGemma 1.5 4B no Jetson Orin Nano a **25 W MAXN_SUPER + `jetson_clocks`**) vive na pasta **`benchmark/`**, com guia próprio em `benchmark/README.md`:
+
+```bash
+# 1. Amostra oficial (seed 3407) a partir do BRAX v1.1.0
+python3 benchmark/scripts/build_fase1_dataset.py
+
+# 2. Execução do benchmark (241 imagens x 3 rodadas por variante GGUF)
+python3 benchmark/scripts/run_fase1_benchmark.py --bench-dir . --result-subdir <subdir> \
+  --backend llama_cpp --platform jetson --llama-bin <llama-cli> \
+  --model <modelo.gguf> --mmproj <mmproj.gguf> [ demais flags]
+
+# 3. Relatórios (PDF) e tabelas consolidadas
+python3 benchmark/scripts/build_compendio.py
+```
+
+Determinismo: seed 3407 documentado em `benchmark/manifests/dataset_audit_summary.json`; `--temp 0.0`; paridade de scripts host↔edge por SHA-256; parser clínico versionado (fallback sem tags `<answer>` com flag `answer_tag_present`). Os produtos consolidados estão em `results/tables/` (`table_fase1_*`), `results/statistics/` (`fase1_predictions_*`) e `results/appendix/` (zips `jetson_*.zip`, via Git LFS).

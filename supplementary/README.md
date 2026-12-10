@@ -55,12 +55,14 @@ Armazena a íntegra das strings de consulta, parâmetros de campos e blocos bool
 
 ### 3.2 Tabelas Suplementares (`supplementary_tables/`)
 * **Tabela S1 (Distribuição Temporal e Temática):** Matriz expandida cruzando ano de publicação, modelo base e dataset.
-* **Tabela S2 (Métricas Detalhadas do BRAX):** Mapeamento do subset de validação em português com 148 exames e rotulagem por PLN.
-* **Tabela S3 (Telemetria Física e Perfomance Edge):** Medições detalhadas de latência (tempo até primeiro token, vazão de tokens/s), pico de memória VRAM unificada no NVIDIA Jetson Orin Nano de 8 GB sob limite estrito de **15W** (comparando quantizações AWQ e `Q4_K_M` GGUF via `llama.cpp`).
+* **Tabela S2 (Amostra oficial BRAX — Fase 1):** Coorte de teste com 241 exames (201 positivos / 40 negativos; 121 pacientes; seed 3407) derivada do BRAX v1.1.0.
+* **Tabela S3 (Telemetria Física e Perfomance Edge):** Medições detalhadas de latência (tempo até primeiro token, vazão de tokens/s), pico de memória VRAM unificada no NVIDIA Jetson Orin Nano de 8 GB sob limite de **25 W (MAXN_SUPER) + jetson_clocks** (comparando as quantizações `Q4_K_M` e UD-`Q4_K_XL` GGUF via `llama.cpp`).
 
 ### 3.3 Materiais Auxiliares (`supplementary_material/`)
 * **Dicionários Expandidos:** Mapeamento conceitual do formulário de extração (26 variáveis).
-* **Logs de Arbitragem:** Registro completo das reuniões de consenso entre revisores independentes para a fase de elegibilidade ($N_{full} = 59 ightarrow 4$ descartes $ightarrow N_f = 55$).
+* **Logs de Arbitragem:** Registro completo das reuniões de consenso entre revisores independentes para a fase de elegibilidade ($N_{full} = 59 
+ightarrow 4$ descartes $
+ightarrow N_f = 55$).
 
 ---
 

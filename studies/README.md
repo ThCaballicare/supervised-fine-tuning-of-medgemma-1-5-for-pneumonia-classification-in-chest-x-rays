@@ -61,7 +61,7 @@ Os 55 estudos incluídos são categorizados formalmente em duas frentes de aplic
          ▼                                                   ▼
 Referencial da Dissertação (N_f1 = 53)              Referencial do Sistema (N_f2 = 2)
 - Suporte Teórico Clínico                           - Suporte de Engenharia Aplicada
-- Datasets (BRAX, MIMIC-CXR, CheXpert)             - Telemetria a 15W no Jetson Orin Nano
+- Datasets (BRAX, MIMIC-CXR, CheXpert)             - Telemetria a 25W no Jetson Orin Nano
 - Engenharia de Prompt Reason-Summarize             - Otimização AWQ por Magnitude (Lin2024)
 - Calibração & Mitigação de Alucinações             - Dequantização llama.cpp (Hassija2026)
 ```

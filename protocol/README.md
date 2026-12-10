@@ -3,7 +3,7 @@
 ## Consistência Mútua
 
 **Projeto:** _MedGemma Optimization for Edge Computing Radiographic Diagnostics_  
-**Alvo:** Triagem de Pneumonia Local via Modelos de Visão e Linguagem na Computação de Borda (NVIDIA Jetson, 15W)
+**Alvo:** Triagem de Pneumonia Local via Modelos de Visão e Linguagem na Computação de Borda (NVIDIA Jetson Orin Nano, 25 W MAXN_SUPER + jetson_clocks)
 
 ---
 

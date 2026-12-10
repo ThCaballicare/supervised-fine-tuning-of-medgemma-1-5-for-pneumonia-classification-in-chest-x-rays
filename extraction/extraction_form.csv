@@ -18,7 +18,7 @@ training_strategy,String,"Estratégia de treino (Supervised Fine-Tuning - SFT, Z
 fine_tuning,String,"Técnica de adaptação de parâmetros (QLoRA NF4 4-bit, LoRA, Full FT)",Obrigatório
 quantization,String,"Técnica de compressão pós-treinamento (AWQ, GGUF Q4_K_M, PTQ 4-bit)",Obrigatório
 edge_computing,Categorical (Sim/Não),Avalia ou executa inferência em computação de borda local offline,Obrigatório
-hardware,String,"Especificação física do hardware de teste (NVIDIA Jetson Orin Nano 15W, RTX 4090)",Obrigatório
+hardware,String,"Especificação física do hardware de teste (NVIDIA Jetson Orin Nano 25W, RTX 4090)",Obrigatório
 inference_framework,String,"Motor/framework de execução local (llama.cpp C++, vLLM, Ollama)",Obrigatório
 evaluation_metrics,String,"Métricas quantitativas avaliadas (F1-Score, RadGraph F1, ROUGE-L, Latência, VRAM)",Obrigatório
 main_results,String,Síntese quantitativa dos principais resultados obtidos pelo estudo,Obrigatório

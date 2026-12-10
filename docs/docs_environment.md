@@ -19,7 +19,7 @@ O projeto utiliza uma arquitetura de desenvolvimento híbrida dividida em dois n
 ### 1.2 Kit de Desenvolvimento de Borda (Target Edge Device)
 
 - **Dispositivo:** NVIDIA Jetson Orin Nano Developer Kit (8 GB VRAM Unificada).
-- **TDP / Limite de Energia:** **15W** (modo de energia de baixa potência).
+- **TDP / Limite de Energia:** **25 W (MAXN_SUPER)** com frequências estáticas via `jetson_clocks` (DVFS suprimido).
 - **Arquitetura da GPU:** NVIDIA Ampere (1024 CUDA Cores + 32 Tensor Cores).
 - **CPU:** 6-core Arm Cortex-A78AE v8.2 64-bit.
 - **Função no Projeto:** Execução local e offline da inferência do MedGemma 1.5 4B quantizado para triagem de pneumonia em tempo real.
@@ -35,7 +35,7 @@ O projeto utiliza uma arquitetura de desenvolvimento híbrida dividida em dois n
                                     │ Exportação GGUF / AWQ
                                     ▼
        ┌─────────────────────────────────────────────────────────┐
-       │     Inferência Local (Jetson Nano 15W): llama.cpp       │
+       │     Inferência Local (Jetson Nano 25W): llama.cpp       │
        │      Kernels CUDA + Instruções SIMD ARM NEON (C++)      │
        └─────────────────────────────────────────────────────────┘
 ```

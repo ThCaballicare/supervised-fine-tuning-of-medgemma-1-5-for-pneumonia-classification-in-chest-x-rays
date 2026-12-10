@@ -45,7 +45,7 @@ figures/
 * **`figures/prisma/`**: Contém o fluxograma oficial **PRISMA 2020 (v8 - Saída Dupla)** detalhando todas as etapas do funil ($N_i = 64.878 \to N_f = 55$).
 * **`figures/screening/`**: Contém os gráficos de sobreposição entre bases de dados ($B_i$), curva de remoção de duplicatas ($D = 9.475$) e taxa de atrito na triagem de títulos e resumos.
 * **`figures/study_characteristics/`**: Gráficos de barra e pizza representando a evolução temporal das publicações (2020–2026), distribuição dos datasets (ex: **BRAX do Albert Einstein**, MIMIC-CXR), famílias de modelos (MedGemma, CheXagent) e modalidades radiológicas (CXR, CT).
-* **`figures/analysis/`**: Diagramas de calibração diagnóstica (RadGraph F1, CheXbert F1), gráficos de tradeoffs entre precisão e vazão de tokens ($t/s$) e curvas de telemetria física no **NVIDIA Jetson Orin Nano** sob limite estrito de **15W**.
+* **`figures/analysis/`**: Diagramas de calibração diagnóstica (RadGraph F1, CheXbert F1), gráficos de tradeoffs entre precisão e vazão de tokens ($t/s$) e curvas de telemetria física no **NVIDIA Jetson Orin Nano** sob limite de **25 W (MAXN_SUPER) + jetson_clocks**.
 
 ---
 
