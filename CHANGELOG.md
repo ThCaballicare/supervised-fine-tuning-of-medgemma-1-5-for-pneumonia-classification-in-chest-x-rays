@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.0] - 2026-12-14
+
+### Added
+
+- **Fase 2 — SFT/QLoRA + reavaliação pós-fine-tuning** (mesmo teste de 241 imagens, mesmo runner byte-idêntico, 1.446 runs, 0 erros): Q4_K_M 65,15% acurácia (sens 72,14%) e UD-equiv Q4_K_XL 72,61% (sens 84,08%); 0 abstenções, 100% unânime 3/3, 100% JSON válido, 100% alinhamento clínico; energia −61% (Q4) / −48% (UD) vs Fase 1
+- `results/tables/table_fase2_overall_metrics_{q4_k_m,ud_q4_k_xl}.csv`, `table_fase2_paired_comparison.csv` e `table_fase2_mcnemar.csv` (3 McNemar exatos: zero-shot→SFT p = 0,0027 / 4,3×10⁻⁶; Q4 vs UD pós-SFT p = 0,0021)
+- `results/statistics/fase2_predictions_{q4_k_m,ud_q4_k_xl}.csv`
+- `benchmark/reports/fase2_final_report.pdf` e `benchmark/scripts/build_fase2_final_report.py` (gerador reprodutível)
+- Relatório completo do treinamento SFT: `benchmark/reports/relatorio_treinamento_fase2_sft.md` + `.pdf` + `fig_perda_lr_fase2.png` (3.654 steps, 3h26m39s, eval_loss 0,0188→0,0181; confirmação por F1 em 500 imagens de validação)
+- Zips Git LFS em `results/appendix/`: `jetson_q4_k_m_fase2.zip`, `jetson_ud_q4_k_xl_fase2.zip`, `fase2_sft_training.zip`
+
+### Changed
+
+- `benchmark/README.md`: seção "Fase 2 — o que foi executado", estrutura e Reprodução estendidas; linha `benchmark/` no README raiz atualizada
+
 ## [0.2.0] - 2026-12-10
 
 ### Added

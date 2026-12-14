@@ -1,0 +1,4 @@
+comparison,model_a,model_b,n_pairs,b_only_a_correct,c_only_b_correct,p_exact_bilateral,significant_5pct
+Q4_K_M: zero-shot -> SFT,llama.cpp Q4_K_M (Fase 1),llama.cpp Q4_K_M (Fase 2 SFT),234,35,66,0.002654,1
+UD-equiv: zero-shot -> SFT,UD-equiv Q4_K_XL (Fase 1),UD-equiv Q4_K_XL (Fase 2 SFT),226,22,65,4.349e-06,1
+Fase 2: Q4_K_M vs UD-equiv,Q4_K_M (Fase 2 SFT),UD-equiv Q4_K_XL (Fase 2 SFT),241,7,25,0.002102,1

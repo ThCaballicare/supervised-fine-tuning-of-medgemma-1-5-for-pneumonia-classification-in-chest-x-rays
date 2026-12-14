@@ -170,7 +170,7 @@ medgemma-prisma-review/
 | **`templates/`**         | _Quais modelos padronizam?_        | Schemas e gabaritos neutros reutilizáveis que atuam como contratos de dados para extração e triagem.                            | `templates_README.md`, `extraction_template.csv`, `screening_template.csv`                    |
 | **`docs/`**              | _Como o projeto foi conduzido?_    | Central de documentação metodológica, contendo critérios $CI1	ext{--}CI6 / CE1	ext{--}CE4$, ambiente e guia de reprodutibilidade. | `docs_README.md`, `docs_methodology.md`, `docs_environment.md`, `docs_reproducibility.md`     |
 | **`bibliography/`**      | _Quais referências compõem?_       | Padronização bibliográfica sincronizada em três formatos acadêmicos universais.                                                 | `bibliography_README.md`, `references.bib`, `references.csv`, `references.ris`                |
-| **`benchmark/`**            | _Como validamos fisicamente?_       | Pipeline da validação técnica: amostra BRAX (241 CXRs), execução no Jetson Orin Nano (25 W + `jetson_clocks`), 1.446 runs, relatórios PDF e scripts reprodutíveis. | `benchmark/README.md`, `run_fase1_benchmark.py`, `fase1_compendio_unificado.pdf`                             |
+| **`benchmark/`**            | _Como validamos fisicamente?_       | Pipeline da validação técnica: amostra BRAX (241 CXRs), execução no Jetson Orin Nano (25 W + `jetson_clocks`), 1.446 runs zero-shot (Fase 1) e 1.446 runs pós-SFT/QLoRA (Fase 2), relatórios PDF e scripts reprodutíveis. | `benchmark/README.md`, `run_fase1_benchmark.py`, `fase1_compendio_unificado.pdf`, `fase2_final_report.pdf`   |
 
 ---
 

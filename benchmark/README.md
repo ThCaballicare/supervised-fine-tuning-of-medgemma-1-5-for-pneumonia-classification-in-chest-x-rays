@@ -1,6 +1,8 @@
-# Validação Técnica — Benchmark Fase 1 (`benchmark/`)
+# Validação Técnica — Benchmark Fase 1 e Fase 2 (`benchmark/`)
 
-Pipeline completo da validação física do projeto: **MedGemma 1.5 4B em pneumonia (raio-X de tórax, BRAX v1.1.0)** executado zero-shot no **NVIDIA Jetson Orin Nano Super 8 GB** sob **25 W (MAXN_SUPER) com `jetson_clocks`** (frequências estáticas, DVFS suprimido), usando `llama.cpp` **`llama-cli`** (build b12842, commit `a43d06ef9`).
+**Fase 1 (zero-shot):** benchmark completo de **MedGemma 1.5 4B em pneumonia (raio-X de tórax, BRAX v1.1.0)** executado no **NVIDIA Jetson Orin Nano Super 8 GB** sob **25 W (MAXN_SUPER) com `jetson_clocks`** (frequências estáticas, DVFS suprimido), usando `llama.cpp` **`llama-cli`** (build b12842, commit `a43d06ef9`).
+
+**Fase 2 (SFT/QLoRA + reavaliação):** fine-tuning supervisionado no host (RTX 4090) com labels por proxy BRAX — 19.480 exemplos de treino (3,0:1 neg:pos) / 3.668 de validação, 3.654 steps em 3h26m — e reavaliação do **mesmo teste de 241 imagens** no mesmo edge com o runner byte-idêntico, nas quantizações `Q4_K_M` e `UD-equiv Q4_K_XL` exportadas com a receita da Fase 1.
 
 > Parte da **validação técnica** do repositório (pilar "Sistema"); a RSL PRISMA 2020 vive nas pastas `protocol/` → `search_results/` → `screening/` → `analysis/` → `prisma/`.
 
@@ -17,6 +19,17 @@ Pipeline completo da validação física do projeto: **MedGemma 1.5 4B em pneumo
 | Telemetria | `tegrastats` a 200 ms: TJ/GPU/CPU, VDD_IN, memória unificada, frequência GPU |
 | Volume total | 1.446 runs (723 por variante) · 0 truncamentos · Jaccard semântico 1,000 |
 | Resultados | Q4_K_M 51,45% acurácia (7,77 h / 438 kJ) · UD 49,79% (5,80 h / 294 kJ) · McNemar pareado p = 1,000 |
+
+## 1b. Fase 2 — o que foi executado
+
+| Item | Valor |
+| :--- | :--- |
+| Treino | QLoRA r=32/α=64 NF4 · 7 módulos de texto · bf16 · lr 2e-4 cosine · 3 epochs · seed 3407 · response-only loss (host, RTX 4090) |
+| Checkpoint | epoch 3 (eval_loss 0,018073) ≡ `adapter_final`; confirmação por F1 em 500 imagens de validação (gate APPROVED) |
+| Export | merge 16-bit → `convert_hf_to_gguf.py --outtype f16` + `--mmproj` → `Q4_K_M` (receita Fase 1) e `UD-equiv Q4_K_XL` (mapa de 444 tensores, remaps declarados) |
+| Avaliação | mesmo runner byte-idêntico · 241 imagens × 3 rodadas × 2 variantes = 1.446 runs · 0 erros · 3h58 + 3h22 |
+| Resultados | Q4_K_M **65,15%** (sens 72,14%) · UD-equiv **72,61%** (sens 84,08%) · 0 abstenções · 100% unânime/JSON válido/alinhamento clínico · energia −61%/−48% vs Fase 1 |
+| McNemar | zero-shot→SFT: p = 0,0027 (Q4) e 4,3×10⁻⁶ (UD) · Q4 vs UD pós-SFT: p = 0,0021 (UD superior) |
 
 ## 2. Estrutura
 
@@ -37,9 +50,14 @@ benchmark/
     ├── fase1_compendio_unificado.pdf  # ⭐ compêndio único (12 seções)
     ├── fase1_dataset_report.pdf       # preparação da amostra
     ├── fase1_operational_report.pdf   # engenharia operacional
-    ├── fase1_final_report.pdf         # resultados + McNemar
+    ├── fase1_final_report.pdf         # resultados + McNemar (Fase 1)
+    ├── fase2_final_report.pdf         # resultados + 3 McNemar (Fase 2, pós-SFT)
+    ├── relatorio_treinamento_fase2_sft.md / .pdf   # relatório completo do SFT (est. 0–4)
+    ├── fig_perda_lr_fase2.png         # curva de loss/LR do treino
     └── relatorio_tecnico_benchmark_fase1.md
 ```
+
+Fase 2 — artefatos: `results/tables/table_fase2_overall_metrics_*.csv`, `table_fase2_paired_comparison.csv`, `table_fase2_mcnemar.csv`; `results/statistics/fase2_predictions_*.csv`; zips `jetson_q4_k_m_fase2.zip`, `jetson_ud_q4_k_xl_fase2.zip` e `fase2_sft_training.zip` (treino + confirmação) em `results/appendix/` (Git LFS). O script gerador é `benchmark/scripts/build_fase2_final_report.py`.
 
 Os dados brutos das execuções (raw_runs, consolidated, tegrastats, sumários) estão em `results/tables/`, `results/statistics/` e `results/appendix/` (zips `jetson_*.zip` com as pastas completas, via Git LFS).
 
@@ -61,6 +79,9 @@ python3 benchmark/scripts/run_fase1_benchmark.py \
 
 # 3. Regenerar os relatórios
 python3 benchmark/scripts/build_compendio.py
+
+# 4. Regenerar o relatório final da Fase 2 (lê os artefatos da reavaliação pós-SFT)
+python3 benchmark/scripts/build_fase2_final_report.py
 ```
 
 Notas de engenharia determinísticas (captura via `pty.fork()` porque o `llama-cli` escreve ao `/dev/tty`; rodapé `--perf` para prefill/decode; parser clínico com fallback sem tags `<answer>`, flag `answer_tag_present`) estão documentadas no §4 do compêndio e no relatório operacional.
