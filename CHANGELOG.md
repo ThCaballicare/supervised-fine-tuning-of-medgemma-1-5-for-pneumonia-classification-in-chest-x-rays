@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1] - 2026-12-14
+
+### Added
+
+- `benchmark/reports/relatorio_unificado_fase2.md` — **compêndio único da Fase 2** (Estágios 0–6 em um só documento): dataset supervisionado, treino QLoRA, confirmação por F1, exportação GGUF, benchmark Jetson pós-SFT (métricas oficiais F1-vs-F2 com IC 95%, telemetria, estratos por projeção), 3 McNemar, cautelas declaradas, mapa de artefatos e reprodução — papel do `fase1_compendio_unificado.pdf` na Fase 1
+- `benchmark/scripts/build_fase2_unified_report.py` — gerador do compêndio (stdlib pura; lê apenas artefatos reais: audit JSON, training/confirm summaries, SHA256SUMS, summary metrics/tegrastats, McNemar CSV)
+
 ## [0.3.0] - 2026-12-14
 
 ### Added

@@ -52,6 +52,7 @@ benchmark/
     ├── fase1_operational_report.pdf   # engenharia operacional
     ├── fase1_final_report.pdf         # resultados + McNemar (Fase 1)
     ├── fase2_final_report.pdf         # resultados + 3 McNemar (Fase 2, pós-SFT)
+    ├── relatorio_unificado_fase2.md    # ⭐ compêndio único da Fase 2 (est. 0–6)
     ├── relatorio_treinamento_fase2_sft.md / .pdf   # relatório completo do SFT (est. 0–4)
     ├── fig_perda_lr_fase2.png         # curva de loss/LR do treino
     └── relatorio_tecnico_benchmark_fase1.md
@@ -82,6 +83,9 @@ python3 benchmark/scripts/build_compendio.py
 
 # 4. Regenerar o relatório final da Fase 2 (lê os artefatos da reavaliação pós-SFT)
 python3 benchmark/scripts/build_fase2_final_report.py
+
+# 5. Regenerar o compêndio unificado da Fase 2 (stdlib; grava em ~/benchmarks/medgemma_fase2_base/reports/)
+python3 benchmark/scripts/build_fase2_unified_report.py
 ```
 
 Notas de engenharia determinísticas (captura via `pty.fork()` porque o `llama-cli` escreve ao `/dev/tty`; rodapé `--perf` para prefill/decode; parser clínico com fallback sem tags `<answer>`, flag `answer_tag_present`) estão documentadas no §4 do compêndio e no relatório operacional.
