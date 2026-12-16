@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.6] - 2026-12-16
+
+### Fixed
+
+- **Diagrama ASCII do `README.md` raiz**: a caixa final ("Documentação & Bibliografia") tinha a borda direita uma coluna além das demais (col 63 × col 62) — conteúdo realinhado para a largura interna de 27 chars, no mesmo padrão da caixa "Processamento Estatístico"; `.github/README.md` restaurado em paridade
+- **`CHANGELOG.md`**: BACKSPACE e TAB literais dentro da entrada 0.4.4 (escaping do heredoc expandiu `\t`/`\b` dentro das crases) revertidos às sequências de dois caracteres `\t` e `\b`
+
 ## [0.4.5] - 2026-12-16
 
 ### Added
@@ -20,7 +27,7 @@
   - `extraction_form.csv` — exemplo de `record_id` real (`REC001`, era `EXP-001`) e exemplos de `quantization` alinhados (`GGUF Q4_K_M`, `UD-Q4_K_XL`, `PTQ 4-bit NF4`)
   - `README.md` — diretório fantasma `scripts/` removido da árvore (nunca existiu no git) e §5 reescrito (validação na sessão de fechamento de 15/09/2026); exemplos de `quantization` alinhados
   - `extraction_log.md` — nome do projeto no cabeçalho atualizado para o título do artigo (era *MedGemma Optimization for Edge Computing Radiographic Diagnostics*); Discordância #3 (`REC002`) reescrita com a prática real (`GGUF Q4_K_M` conversão local + `UD-Q4_K_XL`, era "via AWQ")
-- **Corrupção LaTeX reemendada em 10 arquivos do repo** — `	` expandido a TAB (`_{\text{…}}` virou `_{` TAB `ext{…}`) e `` expandido a BACKSPACE (`\quad \blacksquare` virou `BS lacksquare`); bytes 0x09/0x08 revertidos a `\t`/`\b` em `extraction/`, `docs/`, `results/`, `analysis/`, `templates/` e `supplementary/`
+- **Corrupção LaTeX reemendada em 10 arquivos do repo** — `\t` expandido a TAB (`_{\text{…}}` virou `_{` TAB `ext{…}`) e `\b` expandido a BACKSPACE (`\quad \blacksquare` virou `BS lacksquare`); bytes 0x09/0x08 revertidos a `\t`/`\b` em `extraction/`, `docs/`, `results/`, `analysis/`, `templates/` e `supplementary/`
 
 ### Kept
 

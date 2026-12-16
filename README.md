@@ -67,7 +67,7 @@ A arquitetura do repositório foi desenhada para garantir a **separação estrit
                                                 │
                                                 ▼
                                   ┌───────────────────────────┐
-                                  │ Documentação & Bibliografia│
+                                  │Documentação & Bibliografia│
                                   │  (docs/ + templates/      │
                                   │  + bibliography/)         │
                                   └───────────────────────────┘
