@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.3] - 2026-12-16
+
+### Changed
+
+- **`docs/docs_environment.md` sem AWQ** (removido do artigo e não utilizado nos benchmarks): técnica de quantização reescrita com a prática real — `Q4_K_M` (k-quants mistos, conversão local de pesos F16, média 5,12 bits/parâmetro) e `UD-Q4_K_XL` (Dynamic 2.0, origem Unsloth), conforme a Tabela 2 do artigo; seta do diagrama `Exportação GGUF / AWQ` → `Exportação GGUF (Q4_K_M / UD)`; autorreferência do H1 corrigida (`docs/environment.md` → `docs/docs_environment.md`)
+- Menções a AWQ em dados de corpus (Lin et al. 2024 = `REC038`/`STD038`/`Lin2024AWQ`, buscas, extração, bibliografia, critérios de elegibilidade) preservadas como dados históricos
+
 ## [0.4.2] - 2026-12-16
 
 ### Changed

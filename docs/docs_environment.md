@@ -1,4 +1,4 @@
-# Ambiente Computacional e Otimização (`docs/environment.md`)
+# Ambiente Computacional e Otimização (`docs/docs_environment.md`)
 
 Este documento especifica o **ambiente computacional, a infraestrutura de hardware e a pilha de software** utilizados nos experimentos de fine-tuning, quantização e inferência local do modelo **MedGemma 1.5 4B**.
 
@@ -32,7 +32,7 @@ O projeto utiliza uma arquitetura de desenvolvimento híbrida dividida em dois n
        ┌─────────────────────────────────────────────────────────┐
        │   Fine-Tuning (RTX 4090): PyTorch + Unsloth + QLoRA     │
        └────────────────────────────┬────────────────────────────┘
-                                    │ Exportação GGUF / AWQ
+                                    │ Exportação GGUF (Q4_K_M / UD)
                                     ▼
        ┌─────────────────────────────────────────────────────────┐
        │     Inferência Local (Jetson Nano 25W): llama.cpp       │
@@ -43,7 +43,7 @@ O projeto utiliza uma arquitetura de desenvolvimento híbrida dividida em dois n
 - **Linguagem Base:** Python 3.12 e C++20 nativo.
 - **Motor de Inferência de Borda:** `llama.cpp` (compilado com suporte a CUDA e otimizações ARM NEON).
 - **Formato de Modelo:** GGUF (`Q4_K_M` de 4 bits - pico de consumo de VRAM de **5,6 GB**).
-- **Técnica de Quantização Pós-Treino:** AWQ (_Activation-Aware Weight Quantization_) por monitoramento de canais salientes.
+- **Técnica de Quantização Pós-Treino:** família **`Q4_K_M`** (k-quants mistos, conversão local a partir de pesos F16 — média de 5,12 bits por parâmetro) e **`UD-Q4_K_XL`** (Dynamic 2.0, origem Unsloth), conforme a Tabela 2 do artigo.
 - **Bibliotecas Python:** `pandas`, `numpy`, `scikit-learn`, `pypdf`, `markitdown`.
 
 ---
