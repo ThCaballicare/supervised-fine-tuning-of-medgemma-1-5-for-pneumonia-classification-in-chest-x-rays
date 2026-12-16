@@ -56,19 +56,19 @@ benchmark/
 │   ├── build_fase2_final_report.py / build_fase2_reference_baselines.py
 │   ├── check_fase2_partition_disjoint.py / build_fase2_unified_report.py  # análise (est. 6)
 │   └── build_*_report.py / build_compendio.py / build_training_report.py  # geradores
-└── reports/
-    ├── fase1_compendio_unificado.pdf  # ⭐ compêndio único (12 seções)
-    ├── fase1_dataset_report.pdf       # preparação da amostra
-    ├── fase1_operational_report.pdf   # engenharia operacional
-    ├── fase1_final_report.pdf         # resultados + McNemar (Fase 1)
-    ├── fase2_final_report.pdf         # resultados + 3 McNemar (Fase 2, pós-SFT)
+└── reports/        # somente texto: .md · csv/json/txt (PDFs convertidos em .md na 0.3.8)
+    ├── fase1_compendio_unificado.md   # ⭐ compêndio único da Fase 1 (12 seções)
+    ├── fase1_dataset_report.md        # preparação da amostra
+    ├── fase1_operational_report.md    # engenharia operacional
+    ├── fase1_final_report.md          # resultados + McNemar (Fase 1)
+    ├── fase2_final_report.md          # resultados + 3 McNemar (Fase 2, pós-SFT)
     ├── relatorio_unificado_fase2.md    # ⭐ compêndio único da Fase 2 (est. 0–6)
-    ├── relatorio_treinamento_fase2_sft.md / .pdf   # relatório completo do SFT (est. 0–4)
-    ├── fig_perda_lr_fase2.png         # curva de loss/LR do treino
+    ├── relatorio_treinamento_fase2_sft.md  # relatório completo do SFT (est. 0–4)
+    ├── fig_perda_lr_fase2.png         # curva de loss/LR do treino (figura)
     └── relatorio_tecnico_benchmark_fase1.md
 ```
 
-Fase 2 — artefatos: `results/tables/table_fase2_overall_metrics_*.csv`, `table_fase2_paired_comparison.csv`, `table_fase2_mcnemar.csv` e `table_fase2_reference_baselines.csv` (regra constante, §4.2.1 do artigo); `results/statistics/fase2_predictions_*.csv`; zips `jetson_q4_k_m_fase2.zip`, `jetson_ud_q4_k_xl_fase2.zip` e `fase2_sft_training.zip` (treino + confirmação) em `results/appendix/` (Git LFS); **1ª versão do artigo** em `results/appendix/MedGemma_SBC_14.12.2026.pdf`. Geradores: `build_fase2_final_report.py` (PDF), `build_fase2_unified_report.py` (compêndio MD), `build_fase2_reference_baselines.py` e `check_fase2_partition_disjoint.py` (auditoria).
+Fase 2 — artefatos: `results/tables/table_fase2_overall_metrics_*.csv`, `table_fase2_paired_comparison.csv`, `table_fase2_mcnemar.csv` e `table_fase2_reference_baselines.csv` (regra constante, §4.2.1 do artigo); `results/statistics/fase2_predictions_*.csv`; zips `jetson_q4_k_m_fase2.zip`, `jetson_ud_q4_k_xl_fase2.zip` e `fase2_sft_training.zip` (treino + confirmação) em `results/appendix/` (Git LFS); **1ª versão do artigo** em `results/appendix/MedGemma_SBC_14.12.2026.pdf`. Geradores: `build_fase2_final_report.py` (PDF na árvore de trabalho; na repo, o `.md` equivalente `fase2_final_report.md`), `build_fase2_unified_report.py` (compêndio MD), `build_fase2_reference_baselines.py` e `check_fase2_partition_disjoint.py` (auditoria).
 
 Os dados brutos das execuções (raw_runs, consolidated, tegrastats, sumários) estão em `results/tables/`, `results/statistics/` e `results/appendix/` (zips `jetson_*.zip` com as pastas completas, via Git LFS).
 

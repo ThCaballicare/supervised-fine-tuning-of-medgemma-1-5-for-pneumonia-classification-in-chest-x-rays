@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.8] - 2026-12-15
+
+### Changed
+
+- **`benchmark/` somente texto**: 6 PDFs removidos de `benchmark/reports/` (`fase1_compendio_unificado`, `fase1_dataset_report`, `fase1_operational_report`, `fase1_final_report`, `fase2_final_report` e `relatorio_treinamento_fase2_sft` — este último já tinha o `.md` equivalente); `__pycache__/*.pyc` limpos do disco (já ignorados)
+- Referências atualizadas: `README.md` (card `benchmark/`), `benchmark/README.md` (árvore + nota dos geradores), `docs/docs_reproducibility.md` (produtos consolidados) e o gerador do compêndio (`build_fase2_unified_report.py`, paridade `0b296f10…`) com compêndio regenerado
+
+### Added
+
+- **`.md` equivalentes criados** (conteúdo fiel dos PDFs, com cabeçalho de proveniência apontando para o PDF original e o gerador): `fase1_compendio_unificado.md` (12 seções), `fase1_dataset_report.md`, `fase1_operational_report.md`, `fase1_final_report.md`, `fase2_final_report.md`
+- Estado final de `benchmark/`: **11 `.md` + 27 scripts** (`.py`/`.sh`) + csv/json/jsonl/txt + `fig_perda_lr_fase2.png` (curva de loss/LR) — nenhum PDF/binário de documento
+
+> Os PDFs permanecem na árvore de trabalho (`~/benchmarks/medgemma_fase{1,2}_base/reports/`) e no histórico git — nada se perdeu; regeneráveis pelos scripts `build_*_report.py` / `build_compendio.py`.
+
 ## [0.3.7] - 2026-12-15
 
 ### Fixed

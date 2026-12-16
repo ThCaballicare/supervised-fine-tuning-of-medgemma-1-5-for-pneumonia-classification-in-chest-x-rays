@@ -14,7 +14,7 @@ MedGemma 1.5 4B-it · pneumonia em raio-X de tórax (BRAX v1.1.0) · Estágios 0
 | Vencedor do treino | checkpoint-3654 (≡ adapter_final, que também traz o processor) |
 | Repo | `medgemma-prisma-review` 0.3.0 — commit `7441ff2` (push + Git LFS) |
 | Artigo (1ª versão) | `MedGemma_SBC 14.12.2026.pdf` (32 págs) — em `results/appendix/` da repo |
-| Gerado em | 2026-12-15 23:34:48 (local) por `build_fase2_unified_report.py` |
+| Gerado em | 2026-12-15 23:38:13 (local) por `build_fase2_unified_report.py` |
 
 ## 1. Resumo executivo
 
@@ -227,7 +227,7 @@ results/fase2_confirm/ q4_k_m_epoch3/ (summary + predictions + raw 500) · probe
 results/jetson_q4_k_m/    7 ficheiros (raw 723 · consolidated 241 · summary CSV/MD/JSON · tegrastats)
 results/jetson_ud_q4_k_xl/ idem (723 runs) · comparacao_*.csv · mcnemar_fase2_summary.csv
 reports/              Relatorio_Unificado_Fase2.md (este) · Relatorio_Treinamento_Fase2_SFT.md/.pdf ·
-                      fase2_final_report.pdf · fig_perda_lr_fase2.png · stage0 · example inspection
+                      fase2_final_report.md · fig_perda_lr_fase2.png · stage0 · example inspection
 ```
 
 ### Repo (`medgemma-prisma-review` 0.3.0 — `7441ff2`)
@@ -238,8 +238,8 @@ reports/              Relatorio_Unificado_Fase2.md (este) · Relatorio_Treinamen
 | `results/tables/table_fase2_paired_comparison.csv` | 241 pares pós-SFT: predições, acertos, unanimidade, latências |
 | `results/tables/table_fase2_mcnemar.csv` | as 3 comparações pareadas (b, c, p exato) |
 | `results/statistics/fase2_predictions_{q4_k_m,ud_q4_k_xl}.csv` | predições por imagem (241 linhas, como a Fase 1) |
-| `benchmark/reports/fase2_final_report.pdf` | relatório final da reavaliação (4 págs) |
-| `benchmark/reports/relatorio_treinamento_fase2_sft.md/.pdf` + `fig_perda_lr_fase2.png` | relatório completo do SFT (est. 0–4) |
+| `benchmark/reports/fase2_final_report.md` | relatório final da reavaliação (4 págs no PDF original; `.md` na repo desde 0.3.8) |
+| `benchmark/reports/relatorio_treinamento_fase2_sft.md` + `fig_perda_lr_fase2.png` | relatório completo do SFT (est. 0–4) |
 | `benchmark/scripts/build_fase2_final_report.py` | gerador reprodutível do PDF |
 | `results/appendix/jetson_q4_k_m_fase2.zip` · `jetson_ud_q4_k_xl_fase2.zip` | pastas completas de resultado (Git LFS) |
 | `results/appendix/fase2_sft_training.zip` | training_summary + trainer_state + confirmação (Git LFS) |
