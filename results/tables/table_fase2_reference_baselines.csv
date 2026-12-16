@@ -1,0 +1,7 @@
+config,phase,variant,accuracy_pct,sensitivity_pct,specificity_pct,balanced_accuracy_pct,macro_f1_pct,delta_macro_f1_vs_const_pos,note
+constante_positiva,referência,—,83.40,100.00,0.00,50.00,45.48,+0.00,prediz pneumonia em todas as 241 imagens
+constante_negativa,referência,—,16.60,0.00,100.00,50.00,14.23,-31.24,prediz ausente em todas as 241 imagens
+Q4_K_M,Fase 1,llama.cpp Q4_K_M,51.45,48.26,67.5,57.88,46.98,+1.50,n=241 (201 pos / 40 neg)
+UD-Q4_K_XL,Fase 1,Unsloth UD-Q4_K_XL,49.79,50.25,47.5,48.87,43.22,-2.26,n=241 (201 pos / 40 neg)
+Q4_K_M (SFT),Fase 2,llama.cpp Q4_K_M (Fase 2 SFT),65.15,72.14,30.0,51.07,49.88,+4.40,n=241 (201 pos / 40 neg)
+UD-equiv Q4_K_XL (SFT),Fase 2,UD-equiv Q4_K_XL (Fase 2 SFT),72.61,84.08,15.0,49.54,49.52,+4.04,n=241 (201 pos / 40 neg)

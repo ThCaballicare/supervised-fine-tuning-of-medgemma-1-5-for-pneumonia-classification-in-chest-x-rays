@@ -13,7 +13,8 @@ MedGemma 1.5 4B-it · pneumonia em raio-X de tórax (BRAX v1.1.0) · Estágios 0
 | Teste | 241 imagens (201 pos / 40 neg · 121 pacientes) — idêntico à Fase 1, runner byte-idêntico |
 | Vencedor do treino | checkpoint-3654 (≡ adapter_final, que também traz o processor) |
 | Repo | `medgemma-prisma-review` 0.3.0 — commit `7441ff2` (push + Git LFS) |
-| Gerado em | 2026-12-14 21:13:25 (local) por `build_fase2_unified_report.py` |
+| Artigo (1ª versão) | `MedGemma_SBC 14.12.2026.pdf` (32 págs) — em `results/appendix/` da repo |
+| Gerado em | 2026-12-15 23:12:32 (local) por `build_fase2_unified_report.py` |
 
 ## 1. Resumo executivo
 
@@ -38,7 +39,7 @@ A Fase 2 fechou **de ponta a ponta**: dataset supervisionado (19.480 exemplos de
 |---|---|
 | Funil | 40.967 linhas → −1.370 blacklist → −2.523 sem PNG → **37.057 candidatas** → −17 ambíguas |
 | Cenários (candidatas) | pos_both 336 · pos_single 5.031 · neg_clean 26.872 · neg_other 4.818
-| Treino | 19.480 imagens / 15.398 pacientes (4.870 pos + 14.610 neg = 3,0:1) |
+| Treino | 19.480 imagens / 11.787 pacientes do manifesto final (4.870 pos + 14.610 neg = 3,0:1; o campo `train_patients` do audit = 15.398 é o conjunto pré-subamostragem) |
 | Subamostra de negativos | de 28.519 → 12.393 neg_clean + 2.217 neg_other |
 | Validação | 3.668 imagens / 1.711 pacientes (497 pos + 3.171 neg) |
 | Rótulos | proxy positivo = `Consolidation==1.0 ∪ Lung Opacity==1.0`; estratos de negativo preservados |
@@ -158,6 +159,33 @@ A Fase 2 fechou **de ponta a ponta**: dataset supervisionado (19.480 exemplos de
 
 Leituras: o SFT supera o zero-shot **nas duas variantes** (66/101 e 65/87 pares discordantes a favor do SFT); entre quantizações pós-SFT, a **UD-equiv supera a Q4_K_M** (25 vs 7) — na Fase 1 elas empatavam (p = 1,000), logo o fine-tuning **revelou uma superioridade que o zero-shot mascarava**.
 
+### 8.1 Referência de classificação constante (artigo §4.2.1)
+
+| Configuração | Fase | Acurácia (%) | Sens (%) | Esp (%) | Bal. (%) | Macro-F1 (%) | Δ macro-F1 vs const-pos |
+|---|---|---|---|---|---|---|---|
+| constante_positiva | referência | 83,40 | 100,00 | 0,00 | 50,00 | 45,48 | +0,00 |
+| constante_negativa | referência | 16,60 | 0,00 | 100,00 | 50,00 | 14,23 | −31,24 |
+| Q4_K_M | Fase 1 | 51,45 | 48,26 | 67,50 | 57,88 | 46,98 | +1,50 |
+| UD-Q4_K_XL | Fase 1 | 49,79 | 50,25 | 47,50 | 48,87 | 43,22 | −2,26 |
+| Q4_K_M (SFT) | Fase 2 | 65,15 | 72,14 | 30,00 | 51,07 | 49,88 | +4,40 |
+| UD-equiv Q4_K_XL (SFT) | Fase 2 | 72,61 | 84,08 | 15,00 | 49,54 | 49,52 | +4,04 |
+
+Leituras: com 201/241 positivos (83,40%), a **regra constante positiva supera em acurácia as quatro configurações** (83,40% vs 72,61% máxima) — o desequilíbrio do teste favorece classificadores que predizem a classe positiva com frequência. Em **macro-F1**, porém, as duas variantes ajustadas superam a referência (49,88 e 49,52 vs 45,48; +4,40 e +4,04 p.p.), enquanto a Q4_K_M zero-shot fica apenas +1,50 e a UD zero-shot **abaixo** (−2,26). A acurácia balanceada permanece ≈ 50% após o ajuste; a maior das quatro condições é a Q4_K_M **sem** ajuste (57,88%). A UD-equiv emitiu **203 decisões positivas** para 201 positivos de referência (34 dos 40 negativos errados) — proximidade dos totais, não equivalência de comportamento com a regra constante.
+
+### 8.2 Separação train/val/test (fecha a lacuna de auditoria do artigo §3)
+
+| Verificação (unidade: PatientID) | Resultado |
+|---|---|
+| `train_disjoint_val` | ✅ |
+| `train_disjoint_test` | ✅ |
+| `val_disjoint_test` | ✅ |
+| `test_subset_of_blacklist` | ✅ |
+| `train_subset_of_complement_blacklist` | ✅ |
+| `val_subset_of_complement_blacklist` | ✅ |
+| Pacientes | treino 11.787 · validação 1.711 · teste 121 · reserva 402 |
+
+**val ∩ test = ∅** verificada explicitamente (o teste está dentro da reserva de 402, e treino/validação vieram do complementar da reserva) — a verificação que o relatório da Fase 2 não apresentou agora existe como artefato: `results/fase2_partition_disjointness.json` (`check_fase2_partition_disjoint.py`).
+
 ## 9. Cautelas declaradas (para o artigo)
 
 - **Rótulos por proxy**: positivo = `Consolidation==1.0 ∪ Lung Opacity==1.0`; negativos = ausência do proxy (não 'ausência de pneumonia' Gold-standard).
@@ -168,6 +196,10 @@ Leituras: o SFT supera o zero-shot **nas duas variantes** (66/101 e 65/87 pares 
 - **Métricas de console**: `train_runtime` e samples/s vêm do console do run (Trainer 5.x não os persiste); `training_summary.json` reconstruído de `trainer_state.json` (149 registros) — nada do treino se perdeu.
 - **Tokens causais / campos in-memory**: congelamento e masking validados offline; campos in-memory (peak VRAM etc.) não persistidos.
 - **Treino single-seed** (3407): sem variância entre seeds de treino; a variância de avaliação fica nas 3 rodadas (unânime 100%).
+- **Jaccard e alinhamento clínico fora da análise quantitativa do artigo**: os dados consolidados não especificam tokenização, pares comparados, regra de julgamento textual e denominadores — os índices do runner (`mean_semantic_consistency`, `clinical_alignment_pct`) permanecem nos artefatos, mas o artigo os exclui da síntese quantitativa (§3.7.2/3.8.1).
+- **Referência constante**: a regra sempre-positiva (83,40% de acurácia) supera as quatro configurações no teste desbalanceado; a comparação justa entre modelos fica no macro-F1 e na acurácia balanceada (ver §8.1).
+- **Pareamento por imagem, não por paciente**: múltiplas CXRs do mesmo paciente podem correlacionar erros — ICs e testes podem subestimar a incerteza (artigo §6.1); sem reamostragem por paciente nos dados agregados.
+- **Energia refere-se ao Jetson**: exclui o treinamento na RTX 4090 (sessão única por condição, ordem fixa — generalização de energia restrita).
 
 ## 10. Artefatos unificados
 

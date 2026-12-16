@@ -90,6 +90,11 @@ def main():
 
     mc_rows = list(csv.DictReader(open(os.path.join(RES, "mcnemar_fase2_summary.csv"))))
 
+    disj_path = os.path.join(RES, "fase2_partition_disjointness.json")
+    disj = load_json(disj_path) if os.path.exists(disj_path) else None
+    bl_path = os.path.join(RES, "table_fase2_reference_baselines.csv")
+    bl_rows = list(csv.DictReader(open(bl_path))) if os.path.exists(bl_path) else None
+
     sums = [l.split() for l in open(os.path.join(RES, "fase2_sft", "gguf", "SHA256SUMS_fase2.txt")) if l.strip()]
     gguf_dir = os.path.join(RES, "fase2_sft", "gguf")
 
@@ -120,6 +125,7 @@ def main():
     A("| Teste | 241 imagens (201 pos / 40 neg · 121 pacientes) — idêntico à Fase 1, runner byte-idêntico |")
     A("| Vencedor do treino | " + ts["winner"] + " |")
     A("| Repo | `medgemma-prisma-review` 0.3.0 — commit `7441ff2` (push + Git LFS) |")
+    A("| Artigo (1ª versão) | `MedGemma_SBC 14.12.2026.pdf` (32 págs) — em `results/appendix/` da repo |")
     A("| Gerado em | " + datetime.now().strftime("%Y-%m-%d %H:%M:%S") + " (local) por `build_fase2_unified_report.py` |")
     A("")
 
@@ -167,7 +173,8 @@ def main():
     A("|---|---|")
     A(f"| Funil | {br(c['rows_total'], 0)} linhas → −{br(c['rows_in_blacklist'], 0)} blacklist → −{br(c['rows_outside_missing_png'], 0)} sem PNG → **{br(c['candidates_valid'], 0)} candidatas** → −{c['ambiguous_excluded']} ambíguas |")
     A(f"| Cenários (candidatas) | pos_both {br(c['scenarios_candidates']['pos_both'], 0)} · pos_single {br(c['scenarios_candidates']['pos_single'], 0)} · neg_clean {br(c['scenarios_candidates']['neg_clean'], 0)} · neg_other {br(c['scenarios_candidates']['neg_other'], 0)}")
-    A(f"| Treino | {br(c['train_rows_final'], 0)} imagens / {br(c['train_patients'], 0)} pacientes ({br(c['train_positives'], 0)} pos + {br(c['train_negatives'], 0)} neg = {br(c['ratio_neg_pos_train_achieved'], 1)}:1) |")
+    tp_final = disj["counts"]["train"] if disj else c["train_patients"]
+    A(f"| Treino | {br(c['train_rows_final'], 0)} imagens / {br(tp_final, 0)} pacientes do manifesto final ({br(c['train_positives'], 0)} pos + {br(c['train_negatives'], 0)} neg = {br(c['ratio_neg_pos_train_achieved'], 1)}:1; o campo `train_patients` do audit = {br(c['train_patients'], 0)} é o conjunto pré-subamostragem) |")
     A(f"| Subamostra de negativos | de {br(c['train_negatives_before_subsample'], 0)} → {br(c['train_negatives_clean_kept'], 0)} neg_clean + {br(c['train_negatives_other_kept'], 0)} neg_other |")
     A(f"| Validação | {br(c['val_rows'], 0)} imagens / {br(c['val_patients'], 0)} pacientes ({br(c['val_positives'], 0)} pos + {br(c['val_negatives'], 0)} neg) |")
     A(f"| Rótulos | proxy positivo = `Consolidation==1.0 ∪ Lung Opacity==1.0`; estratos de negativo preservados |")
@@ -302,6 +309,41 @@ def main():
       "logo o fine-tuning **revelou uma superioridade que o zero-shot mascarava**.")
     A("")
 
+    # 8.1 Referência de regra constante
+    if bl_rows:
+        A("### 8.1 Referência de classificação constante (artigo §4.2.1)\n")
+        A("| Configuração | Fase | Acurácia (%) | Sens (%) | Esp (%) | Bal. (%) | Macro-F1 (%) | Δ macro-F1 vs const-pos |")
+        A("|---|---|---|---|---|---|---|---|")
+        for r in bl_rows:
+            A(f"| {r['config']} | {r['phase']} | {br(float(r['accuracy_pct']), 2)} | {br(float(r['sensitivity_pct']), 2)} | "
+              f"{br(float(r['specificity_pct']), 2)} | {br(float(r['balanced_accuracy_pct']), 2)} | {br(float(r['macro_f1_pct']), 2)} | "
+              f"{r['delta_macro_f1_vs_const_pos'].replace('.', ',').replace('-', '−')} |")
+        A("")
+        A("Leituras: com 201/241 positivos (83,40%), a **regra constante positiva supera em acurácia as quatro "
+          "configurações** (83,40% vs 72,61% máxima) — o desequilíbrio do teste favorece classificadores que "
+          "predizem a classe positiva com frequência. Em **macro-F1**, porém, as duas variantes ajustadas superam "
+          "a referência (49,88 e 49,52 vs 45,48; +4,40 e +4,04 p.p.), enquanto a Q4_K_M zero-shot fica apenas "
+          "+1,50 e a UD zero-shot **abaixo** (−2,26). A acurácia balanceada permanece ≈ 50% após o ajuste; a maior "
+          "das quatro condições é a Q4_K_M **sem** ajuste (57,88%). A UD-equiv emitiu **203 decisões positivas** "
+          "para 201 positivos de referência (34 dos 40 negativos errados) — proximidade dos totais, não equivalência "
+          "de comportamento com a regra constante.")
+        A("")
+
+    # 8.2 Separação das partições
+    if disj:
+        A("### 8.2 Separação train/val/test (fecha a lacuna de auditoria do artigo §3)\n")
+        A("| Verificação (unidade: PatientID) | Resultado |")
+        A("|---|---|")
+        for k, v in disj["checks"].items():
+            A(f"| `{k}` | {'✅' if v else '❌'} |")
+        cc = disj["counts"]
+        A(f"| Pacientes | treino {br(cc['train'], 0)} · validação {br(cc['val'], 0)} · teste {cc['test']} · reserva {cc['blacklist']} |")
+        A("")
+        A("**val ∩ test = ∅** verificada explicitamente (o teste está dentro da reserva de 402, e treino/validação "
+          "vieram do complementar da reserva) — a verificação que o relatório da Fase 2 não apresentou agora existe "
+          "como artefato: `results/fase2_partition_disjointness.json` (`check_fase2_partition_disjoint.py`).")
+        A("")
+
     # 9. Cautelas
     A("## 9. Cautelas declaradas (para o artigo)\n")
     for txt in [
@@ -313,6 +355,10 @@ def main():
         "**Métricas de console**: `train_runtime` e samples/s vêm do console do run (Trainer 5.x não os persiste); `training_summary.json` reconstruído de `trainer_state.json` (149 registros) — nada do treino se perdeu.",
         "**Tokens causais / campos in-memory**: congelamento e masking validados offline; campos in-memory (peak VRAM etc.) não persistidos.",
         "**Treino single-seed** (3407): sem variância entre seeds de treino; a variância de avaliação fica nas 3 rodadas (unânime 100%).",
+        "**Jaccard e alinhamento clínico fora da análise quantitativa do artigo**: os dados consolidados não especificam tokenização, pares comparados, regra de julgamento textual e denominadores — os índices do runner (`mean_semantic_consistency`, `clinical_alignment_pct`) permanecem nos artefatos, mas o artigo os exclui da síntese quantitativa (§3.7.2/3.8.1).",
+        "**Referência constante**: a regra sempre-positiva (83,40% de acurácia) supera as quatro configurações no teste desbalanceado; a comparação justa entre modelos fica no macro-F1 e na acurácia balanceada (ver §8.1).",
+        "**Pareamento por imagem, não por paciente**: múltiplas CXRs do mesmo paciente podem correlacionar erros — ICs e testes podem subestimar a incerteza (artigo §6.1); sem reamostragem por paciente nos dados agregados.",
+        "**Energia refere-se ao Jetson**: exclui o treinamento na RTX 4090 (sessão única por condição, ordem fixa — generalização de energia restrita).",
     ]:
         A(f"- {txt}")
     A("")

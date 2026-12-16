@@ -30,6 +30,7 @@
 | Avaliação | mesmo runner byte-idêntico · 241 imagens × 3 rodadas × 2 variantes = 1.446 runs · 0 erros · 3h58 + 3h22 |
 | Resultados | Q4_K_M **65,15%** (sens 72,14%) · UD-equiv **72,61%** (sens 84,08%) · 0 abstenções · 100% unânime/JSON válido/alinhamento clínico · energia −61%/−48% vs Fase 1 |
 | McNemar | zero-shot→SFT: p = 0,0027 (Q4) e 4,3×10⁻⁶ (UD) · Q4 vs UD pós-SFT: p = 0,0021 (UD superior) |
+| Referência | regra constante positiva (artigo §4.2.1): acc 83,40% / macro-F1 45,48% — as variantes SFT superam a constante em macro-F1 (+4,40 e +4,04 p.p.); em acurácia, a constante supera as quatro configurações |
 
 ## 2. Estrutura
 
@@ -58,7 +59,7 @@ benchmark/
     └── relatorio_tecnico_benchmark_fase1.md
 ```
 
-Fase 2 — artefatos: `results/tables/table_fase2_overall_metrics_*.csv`, `table_fase2_paired_comparison.csv`, `table_fase2_mcnemar.csv`; `results/statistics/fase2_predictions_*.csv`; zips `jetson_q4_k_m_fase2.zip`, `jetson_ud_q4_k_xl_fase2.zip` e `fase2_sft_training.zip` (treino + confirmação) em `results/appendix/` (Git LFS). O script gerador é `benchmark/scripts/build_fase2_final_report.py`.
+Fase 2 — artefatos: `results/tables/table_fase2_overall_metrics_*.csv`, `table_fase2_paired_comparison.csv`, `table_fase2_mcnemar.csv` e `table_fase2_reference_baselines.csv` (regra constante, §4.2.1 do artigo); `results/statistics/fase2_predictions_*.csv`; zips `jetson_q4_k_m_fase2.zip`, `jetson_ud_q4_k_xl_fase2.zip` e `fase2_sft_training.zip` (treino + confirmação) em `results/appendix/` (Git LFS); **1ª versão do artigo** em `results/appendix/MedGemma_SBC_14.12.2026.pdf`. Geradores: `build_fase2_final_report.py` (PDF), `build_fase2_unified_report.py` (compêndio MD), `build_fase2_reference_baselines.py` e `check_fase2_partition_disjoint.py` (auditoria).
 
 Os dados brutos das execuções (raw_runs, consolidated, tegrastats, sumários) estão em `results/tables/`, `results/statistics/` e `results/appendix/` (zips `jetson_*.zip` com as pastas completas, via Git LFS).
 

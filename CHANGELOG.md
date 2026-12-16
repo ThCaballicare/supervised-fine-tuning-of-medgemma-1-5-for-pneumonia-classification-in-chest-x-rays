@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.2] - 2026-12-15
+
+### Added
+
+- **1ª versão do artigo** versionada: `results/appendix/MedGemma_SBC_14.12.2026.pdf` (32 págs — SBC 14.12.2026)
+- `results/tables/table_fase2_reference_baselines.csv` + `benchmark/scripts/build_fase2_reference_baselines.py` — referência de regra constante (artigo §4.2.1): sempre-positiva 83,40% acc / 45,48% macro-F1; deltas das quatro configurações (+1,50 · −2,26 · +4,40 · +4,04) — conferência PASS vs artigo
+- `benchmark/scripts/check_fase2_partition_disjoint.py` — verificação explícita patient-level train/val/test (fecha a lacuna de auditoria do §3 do artigo: **val ∩ test = ∅**, teste ⊂ reserva de 402, treino/val fora da reserva) — 6 checks PASS
+- Compêndio unificado ampliado: §8.1 (regra constante), §8.2 (separação das partições), cautelas novas (Jaccard/alinhamento fora da análise quantitativa; pareamento por imagem ≠ por paciente; energia só do Jetson; contagem de decisões positivas) e correção do nº de pacientes de treino (11.787 no manifesto final vs 15.398 pré-subamostragem no audit)
+
+### Verified
+
+- Alinhamento artigo ↔ repo: métricas F1/F2, 3 McNemar (0,002654 / 4,3×10⁻⁶ / 0,002102), energia (170/154 kJ), telemetria e funil PRISMA (64.878 → 55.403 → 145 → 59 → 55 = 53+2) conferem etapa a etapa com `prisma/prisma_flow.csv` e as tabelas da repo
+
 ## [0.3.1] - 2026-12-14
 
 ### Added
