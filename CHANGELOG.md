@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.5] - 2026-12-16
+
+### Added
+
+- **`figures/` populated with the 18 figures of the paper** (`fig_01`–`fig_18`, 5.9 MB, PNGs ≥ 300 DPI), extracted from the manuscript's editing session media — identical images embedded in `results/appendix/MedGemma_SBC_14.12.2026.pdf`
+- **`figures/README.md` rewritten**: current structure (flat, numbered by manuscript), technical standards with `fig_` naming, PRISMA v8 validation, **inventory of the 18 figures** (§5: content + key values + phase) and provenance (§6: OnlyOffice media, BRAX policy for the figure 03 grid, caption observations — "PRISMA v7" and "AWQ, Jetson 15W" in figure 01)
+
+### Changed
+
+- Root `README.md`: `figures/` tree updated (18 figures of the paper) and the table row now points to the real `README.md` (was referring to a nonexistent `figures_README.md`); `.github/README.md` in parity
+
 ## [0.4.4] - 2026-12-16
 
 ### Changed

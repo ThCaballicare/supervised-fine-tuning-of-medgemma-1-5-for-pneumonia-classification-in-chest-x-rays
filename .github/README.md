@@ -141,7 +141,7 @@ supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-r
 ├── extraction/               # O que extraímos deles? (Matriz de 26 variáveis)
 ├── analysis/                 # Como analisamos os dados? (Scripts Python e estatísticas)
 ├── prisma/                   # Qual é o controle do funil? (Tabelas de validação)
-├── figures/                  # Como representamos os resultados? (Figuras ≥ 300 DPI)
+├── figures/                  # Como representamos os resultados? (18 figuras do artigo, ≥ 300 DPI)
 ├── results/                  # Quais resultados foram obtidos? (Produtos finais e logs)
 │   ├── appendix/             # Apêndices formais e anexos do artigo
 │   ├── figures/              # Documentação das figuras do manuscrito
@@ -168,7 +168,7 @@ supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-r
 | **`extraction/`**        | _O que extraímos deles?_           | Matriz mestre de extração com 26 variáveis estruturadas, formulário padronizado e log de arbitragem de pares.                   | `extraction_README.md`, `extraction_form.csv`, `extracted_data.csv`, `extraction_log.md`      |
 | **`analysis/`**          | _Como analisamos os dados?_        | Scripts Python e notebooks para cálculo de frequências, sobreposição, gráficos e auditoria determinística do funil.             | `analysis_README-v2.md`, `statistics_README.md`, `consistency_check.md`                        |
 | **`prisma/`**            | _Qual é o controle do funil?_      | Tabelas e relatórios de auditoria matemática do funil PRISMA 2020.                                                              | `prisma-readme.md`, `prisma_flow.csv`, `prisma_validation.csv`                                |
-| **`figures/`**           | _Como representamos graficamente?_ | Repositório exclusivo para diagramas e gráficos visuais finais renderizados em alta resolução ($\ge 300\,\text{DPI}$).          | `figures_README.md`                                                                           |
+| **`figures/`**           | _Como representamos graficamente?_ | Repositório exclusivo para diagramas e gráficos visuais finais em alta resolução ($\ge 300\,\text{DPI}$); hospeda as **18 figuras do artigo** (`fig_01`–`fig_18`, com inventário e proveniência). | `README.md` (inventário na §5)                                                               |
 | **`results/`**           | _Quais resultados foram obtidos?_  | Camada isolada de produtos do artigo, dividida em subpastas `tables/`, `figures/`, `appendix/` e `logs/`.                       | `results_README.md`, `results_synthesis.md`, `synthesis_results.csv`                          |
 | └─ `results/tables/`     | _Tabelas Finais_                   | Versões finais formatadas das tabelas do manuscrito em `.csv`, `.md` e `.tex` (LaTeX).                                          | `results_tables_README.md`                                                                    |
 | └─ `results/logs/`       | _Logs de Auditoria_                | Registros operacionais e diários de bordo (`decision_log.md`, `screening_log.md`, `search_log.md`).                             | `results_logs_README.md`, `decision_log.md`, `screening_log.md`, `search_log.md`              |
