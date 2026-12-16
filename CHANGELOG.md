@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.3.7] - 2026-12-15
+
+### Fixed
+
+- Funil do dataset SFT nos dois geradores (`build_training_report.py`, `build_fase2_unified_report.py`): 40,967 − 1,370 − 2,523 = **37,074** candidatas → −17 ambíguas → **37,057** rótulos elegíveis (antes, 37,057 aparecia antes da subtração dos ambíguos); relatórios de treinamento (md+pdf) e compêndio unificado regenerados
+- Relatório de treinamento: nº de pacientes de treino agora o do **manifesto final (11,787)**, com o campo `train_patients` do audit (15,398, pré-subamostragem) divulgado na mesma linha — alinhado ao compêndio e ao artigo
+
+### Added
+
+- `results/tables/table_fase1_mcnemar_complementar.csv` + `benchmark/scripts/build_fase1_mcnemar_complementar.py` — McNemar Q4×UD da Fase 1 recalculado das predições na repo: estrita 219 pares (b=26/c=27, p=1,000000; 22 pares com abstenção — Q4 acertou 9 · UD 4) e penalizada 241 pares (b=35/c=31, **p=0,712231**, a análise complementar do artigo §4.3); compêndio ganha §8.3
+
+### Verified (auditoria do "Relatório Analítico Integral", 17 págs)
+
+- Fase 1 reconstuída arquivo a arquivo: tags `<answer>` 723/723 e 180/723 ✅ · potência por imagem 15,91/13,44 W ✅ · prefill/geração **medianas** 182,43/174,83 e 20,53/20,13 tok/s ✅ · TTFT/latência medianas ✅ · PA n=42 spec 83,33% (acc 61,90/57,14) ✅ · JSON válido 97,10/93,78% ✅ · energia 438/294 kJ ✅ · E=3,6·P·t_h → 170,36/153,77 kJ (desvio <0,1%) ✅
+- **Uso de GPU 68%/48%** = médias **por imagem** (67,83/48,36) — é a fonte do artigo e do compêndio da Fase 1; 66,1/53,5 do `fase1_summary_report.json` = agregado de sessão (nova cautela declarada)
+- Bases de busca 14,250/18,420/9,150/19,820/3,238 ✅ · piloto 756 PNGs ✅ · L4T R39 (JetPack 7.x) ✅ · partição: 37,074→−17→37,057 · 28,519→14,610 neg retidos (13,909 descartados) ✅ · teste 15,398 na tabela do artigo = campo pré-subamostragem, dupla contagem já divulgada na repo ✅
+
 ## [0.3.6] - 2026-12-15
 
 ### Changed

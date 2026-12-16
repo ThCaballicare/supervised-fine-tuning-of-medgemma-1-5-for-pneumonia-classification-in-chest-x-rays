@@ -14,7 +14,7 @@ MedGemma 1.5 4B-it · pneumonia em raio-X de tórax (BRAX v1.1.0) · Estágios 0
 | Vencedor do treino | checkpoint-3654 (≡ adapter_final, que também traz o processor) |
 | Repo | `medgemma-prisma-review` 0.3.0 — commit `7441ff2` (push + Git LFS) |
 | Artigo (1ª versão) | `MedGemma_SBC 14.12.2026.pdf` (32 págs) — em `results/appendix/` da repo |
-| Gerado em | 2026-12-15 23:12:32 (local) por `build_fase2_unified_report.py` |
+| Gerado em | 2026-12-15 23:34:48 (local) por `build_fase2_unified_report.py` |
 
 ## 1. Resumo executivo
 
@@ -37,7 +37,7 @@ A Fase 2 fechou **de ponta a ponta**: dataset supervisionado (19.480 exemplos de
 
 | Item | Valor |
 |---|---|
-| Funil | 40.967 linhas → −1.370 blacklist → −2.523 sem PNG → **37.057 candidatas** → −17 ambíguas |
+| Funil | 40.967 linhas → −1.370 blacklist → −2.523 sem PNG → 37.074 candidatas → −17 ambíguas → **37.057 rótulos elegíveis** |
 | Cenários (candidatas) | pos_both 336 · pos_single 5.031 · neg_clean 26.872 · neg_other 4.818
 | Treino | 19.480 imagens / 11.787 pacientes do manifesto final (4.870 pos + 14.610 neg = 3,0:1; o campo `train_patients` do audit = 15.398 é o conjunto pré-subamostragem) |
 | Subamostra de negativos | de 28.519 → 12.393 neg_clean + 2.217 neg_other |
@@ -186,6 +186,15 @@ Leituras: com 201/241 positivos (83,40%), a **regra constante positiva supera em
 
 **val ∩ test = ∅** verificada explicitamente (o teste está dentro da reserva de 402, e treino/validação vieram do complementar da reserva) — a verificação que o relatório da Fase 2 não apresentou agora existe como artefato: `results/fase2_partition_disjointness.json` (`check_fase2_partition_disjoint.py`).
 
+### 8.3 McNemar complementar da Fase 1 (artigo §4.3)
+
+| Análise | Pares | b / c (exclusivos) | p exato bilateral | Abstenções |
+|---|---|---|---|---|
+| Estrita (só pares com decisão válida nas duas variantes) | 219 | 26 / 27 | 1,000000 | 22 pares excluídos — Q4 acertou 9 · UD acertou 4 |
+| Penalizada (abstenção conta como erro) | 241 | 35 / 31 | 0,712231 | análise complementar do artigo — empate mantido |
+
+Recalculado a partir das predições por imagem da Fase 1: artefato `results/tables/table_fase1_mcnemar_complementar.csv` (`build_fase1_mcnemar_complementar.py`).
+
 ## 9. Cautelas declaradas (para o artigo)
 
 - **Rótulos por proxy**: positivo = `Consolidation==1.0 ∪ Lung Opacity==1.0`; negativos = ausência do proxy (não 'ausência de pneumonia' Gold-standard).
@@ -200,6 +209,8 @@ Leituras: com 201/241 positivos (83,40%), a **regra constante positiva supera em
 - **Referência constante**: a regra sempre-positiva (83,40% de acurácia) supera as quatro configurações no teste desbalanceado; a comparação justa entre modelos fica no macro-F1 e na acurácia balanceada (ver §8.1).
 - **Pareamento por imagem, não por paciente**: múltiplas CXRs do mesmo paciente podem correlacionar erros — ICs e testes podem subestimar a incerteza (artigo §6.1); sem reamostragem por paciente nos dados agregados.
 - **Energia refere-se ao Jetson**: exclui o treinamento na RTX 4090 (sessão única por condição, ordem fixa — generalização de energia restrita).
+- **Uso de GPU — duas agregações legítimas**: 68% / 48% (artigo e compêndio da Fase 1) são as médias **por imagem** dos cortes de telemetria (67,83% / 48,36%); 66,1% / 53,5% no `fase1_summary_report.json` são o agregado da **sessão inteira**, incluindo os intervalos ociosos entre corridas — mesma execução, janelas distintas.
+- **'Taxas brutas' de prefill e geração são medianas**: 182,43 / 174,83 tok/s (prefill) e 20,53 / 20,13 tok/s (geração), citados no artigo e no relatório analítico, são as medianas por imagem; as médias por imagem são 174,98 / 162,34 e 20,52 / 20,11 — mesma execução, agregações distintas.
 
 ## 10. Artefatos unificados
 

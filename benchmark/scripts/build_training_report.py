@@ -47,6 +47,7 @@ sm = json.load(open(RUN / "training_summary.json"))
 ts = json.load(open(RUN / "checkpoint-3654/trainer_state.json"))
 audit = json.load(open(BASE / "manifests/fase2_dataset_audit_summary.json"))
 conf = json.load(open(CONF / "confirm_summary.json"))
+train_pat_final = len({r["PatientID"] for r in csv.DictReader(open(BASE / "manifests/fase2_train_manifest.csv", encoding="utf-8-sig"))})
 sha_lines = [l.strip() for l in open(RES / "gguf/SHA256SUMS_fase2.txt") if l.strip()]
 
 lh = ts["log_history"]
@@ -218,10 +219,11 @@ table(["Etapa", "Contagem"], [
     ["Linhas totais da master", f"{cnt['rows_total']:,}"],
     ["− blacklist (402 pacientes)", f"−{cnt['rows_in_blacklist']:,}"],
     ["− PNG ausente", f"−{cnt['rows_outside_missing_png']:,}"],
-    ["= candidatos válidos", f"{cnt['candidates_valid']:,}"],
+    ["= candidatos válidos (pré-ambíguos)", f"{cnt['candidates_valid'] + cnt['ambiguous_excluded']:,}"],
     ["− ambíguos (−1.0 em CONS/OP)", f"−{cnt['ambiguous_excluded']}"],
+    ["= registros elegíveis para rotulação", f"{cnt['candidates_valid']:,}"],
     ["Cenários", f"pos_both {cnt['scenarios_candidates']['pos_both']} · pos_single {cnt['scenarios_candidates']['pos_single']} · neg_clean {cnt['scenarios_candidates']['neg_clean']:,} · neg_other {cnt['scenarios_candidates']['neg_other']:,}"],
-    ["Treino", f"{cnt['train_rows_final']:,} linhas / {cnt['train_patients']:,} pacientes ({cnt['train_positives']:,} pos + {cnt['train_negatives']:,} neg = {cnt['ratio_neg_pos_train_achieved']}:1)"],
+    ["Treino", f"{cnt['train_rows_final']:,} linhas / {train_pat_final:,} pacientes do manifesto final ({cnt['train_positives']:,} pos + {cnt['train_negatives']:,} neg = {cnt['ratio_neg_pos_train_achieved']}:1); campo `train_patients` do audit = {cnt['train_patients']:,} é o conjunto pré-subamostragem"],
     ["Validação", f"{cnt['val_rows']:,} linhas / {cnt['val_patients']:,} pacientes ({cnt['val_positives']} pos + {cnt['val_negatives']:,} neg)"],
 ])
 p("Gates: " + " · ".join(f"`{k}` {'✅' if v else '❌'}" for k, v in audit["gates"].items()))

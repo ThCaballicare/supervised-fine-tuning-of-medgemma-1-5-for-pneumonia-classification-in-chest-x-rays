@@ -171,7 +171,7 @@ def main():
     A("## 3. Estágio 1 — Dataset supervisionado (BRAX v1.1.0)\n")
     A("| Item | Valor |")
     A("|---|---|")
-    A(f"| Funil | {br(c['rows_total'], 0)} linhas → −{br(c['rows_in_blacklist'], 0)} blacklist → −{br(c['rows_outside_missing_png'], 0)} sem PNG → **{br(c['candidates_valid'], 0)} candidatas** → −{c['ambiguous_excluded']} ambíguas |")
+    A(f"| Funil | {br(c['rows_total'], 0)} linhas → −{br(c['rows_in_blacklist'], 0)} blacklist → −{br(c['rows_outside_missing_png'], 0)} sem PNG → {br(c['candidates_valid'] + c['ambiguous_excluded'], 0)} candidatas → −{c['ambiguous_excluded']} ambíguas → **{br(c['candidates_valid'], 0)} rótulos elegíveis** |")
     A(f"| Cenários (candidatas) | pos_both {br(c['scenarios_candidates']['pos_both'], 0)} · pos_single {br(c['scenarios_candidates']['pos_single'], 0)} · neg_clean {br(c['scenarios_candidates']['neg_clean'], 0)} · neg_other {br(c['scenarios_candidates']['neg_other'], 0)}")
     tp_final = disj["counts"]["train"] if disj else c["train_patients"]
     A(f"| Treino | {br(c['train_rows_final'], 0)} imagens / {br(tp_final, 0)} pacientes do manifesto final ({br(c['train_positives'], 0)} pos + {br(c['train_negatives'], 0)} neg = {br(c['ratio_neg_pos_train_achieved'], 1)}:1; o campo `train_patients` do audit = {br(c['train_patients'], 0)} é o conjunto pré-subamostragem) |")
@@ -344,6 +344,17 @@ def main():
           "como artefato: `results/fase2_partition_disjointness.json` (`check_fase2_partition_disjoint.py`).")
         A("")
 
+    # 8.3 McNemar complementar (Fase 1)
+    A("### 8.3 McNemar complementar da Fase 1 (artigo §4.3)\n")
+    A("| Análise | Pares | b / c (exclusivos) | p exato bilateral | Abstenções |")
+    A("|---|---|---|---|---|")
+    A(f"| Estrita (só pares com decisão válida nas duas variantes) | 219 | 26 / 27 | 1,000000 | 22 pares excluídos — Q4 acertou 9 · UD acertou 4 |")
+    A(f"| Penalizada (abstenção conta como erro) | 241 | 35 / 31 | 0,712231 | análise complementar do artigo — empate mantido |")
+    A("")
+    A("Recalculado a partir das predições por imagem da Fase 1: artefato "
+      "`results/tables/table_fase1_mcnemar_complementar.csv` (`build_fase1_mcnemar_complementar.py`).")
+    A("")
+
     # 9. Cautelas
     A("## 9. Cautelas declaradas (para o artigo)\n")
     for txt in [
@@ -359,6 +370,8 @@ def main():
         "**Referência constante**: a regra sempre-positiva (83,40% de acurácia) supera as quatro configurações no teste desbalanceado; a comparação justa entre modelos fica no macro-F1 e na acurácia balanceada (ver §8.1).",
         "**Pareamento por imagem, não por paciente**: múltiplas CXRs do mesmo paciente podem correlacionar erros — ICs e testes podem subestimar a incerteza (artigo §6.1); sem reamostragem por paciente nos dados agregados.",
         "**Energia refere-se ao Jetson**: exclui o treinamento na RTX 4090 (sessão única por condição, ordem fixa — generalização de energia restrita).",
+        "**Uso de GPU — duas agregações legítimas**: 68% / 48% (artigo e compêndio da Fase 1) são as médias **por imagem** dos cortes de telemetria (67,83% / 48,36%); 66,1% / 53,5% no `fase1_summary_report.json` são o agregado da **sessão inteira**, incluindo os intervalos ociosos entre corridas — mesma execução, janelas distintas.",
+        "**'Taxas brutas' de prefill e geração são medianas**: 182,43 / 174,83 tok/s (prefill) e 20,53 / 20,13 tok/s (geração), citados no artigo e no relatório analítico, são as medianas por imagem; as médias por imagem são 174,98 / 162,34 e 20,52 / 20,11 — mesma execução, agregações distintas.",
     ]:
         A(f"- {txt}")
     A("")

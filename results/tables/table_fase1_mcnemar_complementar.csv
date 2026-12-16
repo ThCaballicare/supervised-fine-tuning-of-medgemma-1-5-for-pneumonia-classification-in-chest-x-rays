@@ -1,0 +1,3 @@
+analysis,n_pairs,b_exclusive_q4,c_exclusive_ud,p_exact_two_sided,pairs_with_abstention,q4_correct_in_abstained,ud_correct_in_abstained,note
+strict_mcnemar_valid_pairs,219,26,27,1.000000,22,9,4,teste primário do artigo — pares com decisão válida nas duas variantes
+penalized_mcnemar_all_241,241,35,31,0.712231,22,9,4,"análise complementar do artigo — abstenção conta como erro (p = 0,712)"

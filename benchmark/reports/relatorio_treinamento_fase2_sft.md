@@ -13,7 +13,7 @@ MedGemma 1.5 4B-it · SFT em radiografias de tórax (BRAX v1.1.0) · pneumonia (
 | Seed | 3407 (dataset, split, treino, confirmação) |
 | Dataset | BRAX v1.1.0 local — 38.621 PNG válidos, 17.496 pacientes |
 | Vencedor | checkpoint-3654 (≡ adapter_final, que também traz o processor) |
-| Gerado em | 2026-12-13 16:50:41 (local) por build_training_report.py |
+| Gerado em | 2026-12-15 23:34:48 (local) por build_training_report.py |
 
 
 ## 1. Resumo executivo
@@ -60,10 +60,11 @@ O SFT completou **3.654/3.654 passos** (3 épocas × 1.218), **3h26:39** (train_
 | Linhas totais da master | 40,967 |
 | − blacklist (402 pacientes) | −1,370 |
 | − PNG ausente | −2,523 |
-| = candidatos válidos | 37,057 |
+| = candidatos válidos (pré-ambíguos) | 37,074 |
 | − ambíguos (−1.0 em CONS/OP) | −17 |
+| = registros elegíveis para rotulação | 37,057 |
 | Cenários | pos_both 336 · pos_single 5031 · neg_clean 26,872 · neg_other 4,818 |
-| Treino | 19,480 linhas / 15,398 pacientes (4,870 pos + 14,610 neg = 3.0:1) |
+| Treino | 19,480 linhas / 11,787 pacientes do manifesto final (4,870 pos + 14,610 neg = 3.0:1); campo `train_patients` do audit = 15,398 é o conjunto pré-subamostragem |
 | Validação | 3,668 linhas / 1,711 pacientes (497 pos + 3,171 neg) |
 
 
