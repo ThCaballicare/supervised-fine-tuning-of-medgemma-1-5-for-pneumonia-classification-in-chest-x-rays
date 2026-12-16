@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.8] - 2026-12-16
+
+### Added
+
+- **`SECURITY.md`** (pt-BR): política para repositório de pesquisa sem serviço hospedado — superfície = pipeline reproduzível; versões suportadas (`main`); escopo de segurança (segredos/credenciais pós-anonimização, dados sensíveis LGPD sem anexar radiografia, dependências do `venv_train` e dos scripts de análise, paridade sha256 repo↔árvore); canais (Security → Report a vulnerability / issue pública); tempos de resposta (~7 dias, identidade `Anonymous`); notas do ambiente (execução local, chaves de API de terceiros como configuração)
+- **`CITATION.cff`** (v1.2.0, validado com PyYAML): título EN do manuscrito + título alternativo pt-BR, autor `Anonymous`, licença MIT, `version: 0.4.8`, `date-released: 2026-12-16`, 10 palavras-chave; message orienta citar o BRAX separadamente (Reis et al., 2022) e lembra a restrição das imagens aos manifestos — **sem URL com owner** (o widget do GitHub acrescenta o link do repositório automaticamente)
+- README raiz §6: links de Segurança e de Citação; `.github/README.md` em paridade
+
 ## [0.4.7] - 2026-12-16
 
 ### Added

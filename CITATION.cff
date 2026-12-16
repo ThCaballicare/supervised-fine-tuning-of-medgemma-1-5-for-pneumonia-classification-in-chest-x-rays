@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: >-
+  If you use this repository, the benchmark artifacts or the manuscript,
+  please cite them as below. The BRAX dataset should be cited separately
+  (Reis et al., 2022), and the chest X-ray images are restricted to
+  identifier manifests (never redistributed).
+title: >-
+  Supervised Fine-Tuning of MedGemma 1.5 for Pneumonia Classification in
+  Chest X-rays: Performance and Inference Cost on an Edge Device
+alternative-title:
+  - title: >-
+      Ajuste supervisionado do MedGemma 1.5 para classificação de pneumonia
+      em radiografias de tórax: desempenho e custo de inferência em
+      dispositivo de borda
+authors:
+  - name: Anonymous
+license: MIT
+version: 0.4.8
+date-released: 2026-12-16
+keywords:
+  - medgemma
+  - qlora
+  - supervised-fine-tuning
+  - pneumonia
+  - chest-x-ray
+  - brax
+  - jetson-orin-nano
+  - edge-computing
+  - llama-cpp
+  - prisma-2020

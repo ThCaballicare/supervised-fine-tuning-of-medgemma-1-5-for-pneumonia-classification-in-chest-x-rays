@@ -197,6 +197,8 @@ supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-r
 - **Referências BibTeX:** [`bibliography/references.bib`](bibliography/references.bib)
 - **Diário de Decisões Metodológicas:** [`results/logs/decision_log.md`](results/logs/decision_log.md)
 - **Código de Conduta e Reuso (MIT × BRAX × LGPD):** [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- **Política de Segurança:** [`SECURITY.md`](SECURITY.md)
+- **Como Citar (Citation File Format):** [`CITATION.cff`](CITATION.cff)
 
 ---
 
