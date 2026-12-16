@@ -1,5 +1,5 @@
 field_name,data_type,description,requirement
-record_id,String / ID,Identificador único do estudo no corpus (ex.: EXP-001),Obrigatório
+record_id,String / ID,Identificador único do estudo no corpus (ex.: REC001),Obrigatório
 title,String,Título completo da publicação científica,Obrigatório
 authors,String,"Lista de autores principais (Sobrenome, N. et al.)",Obrigatório
 year,Integer,Ano de publicação (2020–2026),Obrigatório
@@ -16,7 +16,7 @@ vision_language,String,"Codificador de imagem e alinhamento multimodal (MedSigLI
 task,String,"Tarefa clínica avaliada (Classificação de Pneumonia, Report Generation, VQA)",Obrigatório
 training_strategy,String,"Estratégia de treino (Supervised Fine-Tuning - SFT, Zero-Shot, CoT)",Obrigatório
 fine_tuning,String,"Técnica de adaptação de parâmetros (QLoRA NF4 4-bit, LoRA, Full FT)",Obrigatório
-quantization,String,"Técnica de compressão pós-treinamento (AWQ, GGUF Q4_K_M, PTQ 4-bit)",Obrigatório
+quantization,String,"Técnica de compressão pós-treinamento (GGUF Q4_K_M, UD-Q4_K_XL, PTQ 4-bit NF4)",Obrigatório
 edge_computing,Categorical (Sim/Não),Avalia ou executa inferência em computação de borda local offline,Obrigatório
 hardware,String,"Especificação física do hardware de teste (NVIDIA Jetson Orin Nano 25W, RTX 4090)",Obrigatório
 inference_framework,String,"Motor/framework de execução local (llama.cpp C++, vLLM, Ollama)",Obrigatório

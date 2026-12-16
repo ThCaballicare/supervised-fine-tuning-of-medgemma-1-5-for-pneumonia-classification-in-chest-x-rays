@@ -71,7 +71,7 @@ ightarrow N_f = 55$).
 Todo o material suplementar mantido nesta pasta está rigorosamente alinhado ao funil de seleção e às equações de controle do protocolo:
 
 $$
-\mathbf{N_f} = \mathbf{N_i} - \mathbf{D} - \mathbf{T_1} - \mathbf{T_2} - \mathbf{A} \implies 55 = 64.878 - 9.475 - 55.258 - 86 - 4 \quad lacksquare
+\mathbf{N_f} = \mathbf{N_i} - \mathbf{D} - \mathbf{T_1} - \mathbf{T_2} - \mathbf{A} \implies 55 = 64.878 - 9.475 - 55.258 - 86 - 4 \quad \blacksquare
 $$
 
 Com a classificação final de Saída Dupla do corpus ($N_f = 55$):
@@ -79,7 +79,7 @@ Com a classificação final de Saída Dupla do corpus ($N_f = 55$):
 * **Referencial do Sistema ($N_{f2} = 2$ estudos / $3,64\%$):** Suporte técnico de engenharia de software e hardware para testes físicos a 15W no Jetson Orin Nano (LIN et al., 2024; HASSIJA et al., 2026).
 
 $$
-\mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}} \implies 55 = 53 + 2 \quad lacksquare
+\mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}} \implies 55 = 53 + 2 \quad \blacksquare
 $$
 
 ---

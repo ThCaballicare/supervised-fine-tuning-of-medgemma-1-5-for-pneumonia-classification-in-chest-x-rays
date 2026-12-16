@@ -52,4 +52,4 @@ Durante o processo de revisão por pares independente, 4 estudos apresentaram di
 
 ## 3. Validação da Consistência Global de Saída Dupla
 
-$$\mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}} \implies \mathbf{55} = \mathbf{53}_{	ext{(Dissertação)}} + \mathbf{2}_{	ext{(Sistema)}} \quad lacksquare$$
+$$\mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}} \implies \mathbf{55} = \mathbf{53}_{\text{(Dissertação)}} + \mathbf{2}_{\text{(Sistema)}} \quad \blacksquare$$

@@ -30,7 +30,7 @@ As expressões de busca foram estruturadas em três blocos conceituais e adaptad
 A combinação booleana de consulta seguiu a lógica:
 
 $$
-	ext{Query Final} = (Q_1 	ext{ AND } Q_2) 	ext{ OR } Q_3
+\text{Query Final} = (Q_1 \text{ AND } Q_2) \text{ OR } Q_3
 $$
 
 ---

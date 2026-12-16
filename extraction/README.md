@@ -13,8 +13,7 @@ extraction/
 ├── README.md               # Guia de governança, diretrizes e protocolo de extração
 ├── extraction_form.csv     # Esquema padronizado do formulário de extração (dicionário de dados)
 ├── extracted_data.csv      # Matriz consolidada de dados extraídos dos 55 estudos incluídos
-├── extraction_log.md       # Log de execução, controle de revisão por pares e discordâncias
-└── scripts/                # Scripts de validação de esquema, parsing e exportação
+└── extraction_log.md       # Log de execução, controle de revisão por pares e discordâncias
 ```
 
 ---
@@ -31,7 +30,7 @@ Para cada estudo do corpus final ($N_f = 55$), o formulário de extração mapei
 | **Bases de Dados (Datasets)**   | `dataset` (BRAX, MIMIC-CXR, CheXpert, PadChest), `dataset_size` (número de exames/laudos)                                                         |
 | **Arquitetura do Modelo**       | `model` (MedGemma, CheXagent, RadVLM), `model_family` (Gemma, Llama, ViT), `vision_language` (MedSigLIP, CLIP, EVA)                               |
 | **Tarefa Clínica e Treino**     | `task` (triagem de pneumonia, report generation, VQA), `training_strategy` (SFT, zero-shot, RLHF), `fine_tuning` (QLoRA, LoRA, Full)              |
-| **Otimização e Compressão**     | `quantization` (AWQ, PTQ 4-bit NF4, GGUF Q4_K_M)                                                                                                  |
+| **Otimização e Compressão**     | `quantization` (GGUF Q4_K_M, UD-Q4_K_XL, PTQ 4-bit NF4)                                                                                                  |
 | **Ambiente de Borda (Edge)**    | `edge_computing` (sim, não, híbrido), `hardware` (NVIDIA Jetson Orin Nano 25W, RTX 4090, A100), `inference_framework` (`llama.cpp`, vLLM, Ollama) |
 | **Métricas e Desempenho**       | `evaluation_metrics` (F1-score, RadGraph F1, ROUGE-L, Latência, VRAM), `main_results` (desempenho quantitativo)                                   |
 | **Avaliação Crítica e Síntese** | `limitations` (viés de dataset, gargalo de memória), `relevance_to_review` (dissertação vs. sistema), `notes`                                     |
@@ -84,4 +83,4 @@ $$
 
 1. **Dupla Extração Independente:** Os dados são extraídos por dois revisores independentes. Conflitos de interpretação sobre métricas ou parâmetros de hardware são registrados em `extraction_log.md` e resolvidos por consenso.
 2. **Reprodutibilidade do Dicionário de Dados:** O arquivo `extraction_form.csv` define o tipo de dado, obrigatoriedade e valores válidos para cada campo, impedindo inconsistências de preenchimento.
-3. **Sincronização Automatizada:** Scripts armazenados em `extraction/scripts/` validam a integridade estrutural da matriz `extracted_data.csv` e garantem que as citações permaneçam 100% alinhadas com os arquivos da pasta `bibliography/` (`references.bib`, `references.csv`, `references.ris`).
+3. **Sincronização e Validação:** A integridade estrutural da matriz `extracted_data.csv` (55 linhas × 26 colunas) e o alinhamento das citações com os arquivos da pasta `bibliography/` (`references.bib`, `references.csv`, `references.ris`) foram conferidos na sessão de fechamento de 15/09/2026, registrada em `extraction_log.md`.

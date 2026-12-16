@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.4] - 2026-12-16
+
+### Changed
+
+- **`extraction/` atualizado em todos os arquivos** (alinhado ao artigo e à prática dos benchmarks):
+  - `extracted_data.csv` — registros internos `REC054`/`REC055` sem AWQ e sem Unsloth como treinador: `quantization` → `Exportação GGUF Q4_K_M / UD-Q4_K_XL (4 bits)` e `GGUF Q4_K_M / UD-Q4_K_XL (4 bits)`; `fine_tuning` → `QLoRA (NF4 4-bit, r=32, alpha=64, lr=2e-4)`; `inference_framework` → `PyTorch/PEFT → GGUF (conversão local; UD via Unsloth)`; acentos restaurados em `Inferência`/`execuções`
+  - `extraction_form.csv` — exemplo de `record_id` real (`REC001`, era `EXP-001`) e exemplos de `quantization` alinhados (`GGUF Q4_K_M`, `UD-Q4_K_XL`, `PTQ 4-bit NF4`)
+  - `README.md` — diretório fantasma `scripts/` removido da árvore (nunca existiu no git) e §5 reescrito (validação na sessão de fechamento de 15/09/2026); exemplos de `quantization` alinhados
+  - `extraction_log.md` — nome do projeto no cabeçalho atualizado para o título do artigo (era *MedGemma Optimization for Edge Computing Radiographic Diagnostics*); Discordância #3 (`REC002`) reescrita com a prática real (`GGUF Q4_K_M` conversão local + `UD-Q4_K_XL`, era "via AWQ")
+- **Corrupção LaTeX reemendada em 10 arquivos do repo** — `	` expandido a TAB (`_{\text{…}}` virou `_{` TAB `ext{…}`) e `` expandido a BACKSPACE (`\quad \blacksquare` virou `BS lacksquare`); bytes 0x09/0x08 revertidos a `\t`/`\b` em `extraction/`, `docs/`, `results/`, `analysis/`, `templates/` e `supplementary/`
+
+### Kept
+
+- AWQ como dado de corpus: `REC038` (Lin et al. 2024), surveys `REC047`/`REC050` (técnicas cobertas pelos estudos), cronograma e arbitragens sobre os artigos de quantização
+
 ## [0.4.3] - 2026-12-16
 
 ### Changed

@@ -53,11 +53,11 @@ Todas as tabelas destinadas ao artigo em LaTeX utilizam o pacote `booktabs` para
 Todas as contagens agregadas apresentadas nas tabelas finais obedecem rigorosamente à equação de controle do **PRISMA v8**:
 
 $$
-\mathbf{N_f} = \mathbf{N_i} - \mathbf{D} - \mathbf{T_1} - \mathbf{T_2} - \mathbf{A} \implies 55 = 64.878 - 9.475 - 55.258 - 86 - 4 \quad lacksquare
+\mathbf{N_f} = \mathbf{N_i} - \mathbf{D} - \mathbf{T_1} - \mathbf{T_2} - \mathbf{A} \implies 55 = 64.878 - 9.475 - 55.258 - 86 - 4 \quad \blacksquare
 $$
 
 E a composição de Saída Dupla:
 
 $$
-\mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}} \implies 55 = 53_{	ext{(Dissertação)}} + 2_{	ext{(Sistema)}} \quad lacksquare
+\mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}} \implies 55 = 53_{\text{(Dissertação)}} + 2_{\text{(Sistema)}} \quad \blacksquare
 $$

@@ -50,7 +50,7 @@ $$
 E a composição de Saída Dupla:
 
 $$
-\mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}} \implies 55 = 53_{	ext{(Dissertação)}} + 2_{	ext{(Sistema)}} \quad \blacksquare
+\mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}} \implies 55 = 53_{\text{(Dissertação)}} + 2_{\text{(Sistema)}} \quad \blacksquare
 $$
 
 ---

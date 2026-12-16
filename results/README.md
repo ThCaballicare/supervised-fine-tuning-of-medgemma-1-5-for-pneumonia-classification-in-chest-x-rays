@@ -68,11 +68,11 @@ $$
 $$
 
 $$
-\mathbf{55} = \mathbf{64.878} - \mathbf{9.475} - \mathbf{55.258} - \mathbf{86} - \mathbf{4} \quad lacksquare
+\mathbf{55} = \mathbf{64.878} - \mathbf{9.475} - \mathbf{55.258} - \mathbf{86} - \mathbf{4} \quad \blacksquare
 $$
 
 E a aditividade conservativa da Saída Dupla:
 
 $$
-\mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}} \implies \mathbf{55} = \mathbf{53}_{	ext{(Dissertação)}} + \mathbf{2}_{	ext{(Sistema)}} \quad lacksquare
+\mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}} \implies \mathbf{55} = \mathbf{53}_{\text{(Dissertação)}} + \mathbf{2}_{\text{(Sistema)}} \quad \blacksquare
 $$

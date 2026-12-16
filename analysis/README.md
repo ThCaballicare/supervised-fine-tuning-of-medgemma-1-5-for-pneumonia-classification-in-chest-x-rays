@@ -85,7 +85,7 @@ $$\large \mathbf{N_f} = \mathbf{N_i} - \mathbf{D} - \mathbf{T_1} - \mathbf{T_2} 
 
 Substituindo os parâmetros numéricos e símbolos matemáticos correspondentes:
 
-$$\large \mathbf{55} = \mathbf{64.878} - \mathbf{9.475} - \mathbf{55.258} - \mathbf{86} - \mathbf{4} \quad lacksquare$$
+$$\large \mathbf{55} = \mathbf{64.878} - \mathbf{9.475} - \mathbf{55.258} - \mathbf{86} - \mathbf{4} \quad \blacksquare$$
 
 ---
 
@@ -108,7 +108,7 @@ A partição do corpus final ($\mathbf{N_f}$) nas duas vertentes de suporte meto
 
 $$\large \mathbf{N_f} = \mathbf{N_{f1}} + \mathbf{N_{f2}}$$
 
-$$\large \mathbf{55} = \mathbf{53}_{	ext{(Suporte Teórico - Dissertação)}} + \mathbf{2}_{	ext{(Suporte Técnico - Sistema Edge)}} \quad lacksquare$$
+$$\large \mathbf{55} = \mathbf{53}_{\text{(Suporte Teórico - Dissertação)}} + \mathbf{2}_{\text{(Suporte Técnico - Sistema Edge)}} \quad \blacksquare$$
 
 ---
 

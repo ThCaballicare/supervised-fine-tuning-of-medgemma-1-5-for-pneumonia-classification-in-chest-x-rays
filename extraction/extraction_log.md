@@ -1,6 +1,6 @@
 # Log de Extração e Auditoria de Dados (`extraction/extraction_log.md`)
 
-Este documento registra o histórico de execução, o protocolo de dupla revisão por pares, as decisões de arbitragem de discordâncias e os testes de validação automatizada realizados na etapa de extração de dados do projeto **MedGemma Optimization for Edge Computing Radiographic Diagnostics**.
+Este documento registra o histórico de execução, o protocolo de dupla revisão por pares, as decisões de arbitragem de discordâncias e os testes de validação automatizada realizados na etapa de extração de dados do projeto **Ajuste supervisionado do MedGemma 1.5 para classificação de pneumonia em radiografias de tórax: desempenho e custo de inferência em dispositivo de borda**.
 
 ---
 
@@ -53,8 +53,8 @@ Durante o processo de dupla extração independente, identificaram-se discordân
 ### Discordância #3: Quantização e Formato do MedGemma 1.5 4B (`REC002` - Sellergren et al., 2025)
 
 - **Divergência:** Revisor B marcou a quantização como `N/A (Nativo bfloat16)`, ignorando as versões GGUF de comunidade do Hugging Face.
-- **Análise do Árbitro:** Embora o relatório técnico do DeepMind apresente o modelo original em bfloat16, a utilização do modelo no projeto do sistema depende da conversão pós-treinamento para o formato **GGUF Q4_K_M via AWQ**.
-- **Resolução Definitiva:** Mapeado como **`bfloat16 baseline / GGUF Q4_K_M (AWQ 4-bit)`**.
+- **Análise do Árbitro:** Embora o relatório técnico do DeepMind apresente o modelo original em bfloat16, a utilização do modelo no projeto do sistema depende da conversão para o formato **GGUF `Q4_K_M`** (conversão local, k-quants mistos) e da família **`UD-Q4_K_XL`**.
+- **Resolução Definitiva:** Mapeado como **`bfloat16 baseline / GGUF Q4_K_M / UD-Q4_K_XL (4 bits)`**.
 
 ### Discordância #4: Frequência do Rótulo de Pneumonia no BRAX (`REC041` - PneumoniaImbalance 2024)
 
@@ -85,7 +85,7 @@ $$
 $$
 
 $$
-\mathbf{55} = \mathbf{53}_{	ext{(Referencial da Dissertação)}} + \mathbf{2}_{	ext{(Referencial do Sistema)}} \quad \blacksquare
+\mathbf{55} = \mathbf{53}_{\text{(Referencial da Dissertação)}} + \mathbf{2}_{\text{(Referencial do Sistema)}} \quad \blacksquare
 $$
 
 - **Estudos de Suporte Teórico ($N_{f1}$):** 53 registros (`REC001`–`REC022`, `REC024`–`REC037`, `REC039`–`REC055`)

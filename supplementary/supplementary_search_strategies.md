@@ -71,4 +71,4 @@ Este documento apresenta o detalhamento exaustivo das expressões de busca, sint
 
 ## 6. Validação do Volume Total ($N_i$)
 
-$$N_i = B_1 + B_2 + B_3 + B_4 + B_5 = 14.250 + 18.420 + 9.150 + 19.820 + 3.238 = 64.878 \quad lacksquare$$
+$$N_i = B_1 + B_2 + B_3 + B_4 + B_5 = 14.250 + 18.420 + 9.150 + 19.820 + 3.238 = 64.878 \quad \blacksquare$$
