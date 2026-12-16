@@ -9,8 +9,8 @@ import pandas as pd
 from pathlib import Path
 
 # ---- Configurações (ajuste se necessário) ----
-PASTA_ENTRADA = Path("/home/thcaballicare/medgemma-prisma-review/search_results")
-ARQUIVO_SAIDA = Path("/home/thcaballicare/medgemma-prisma-review/analysis/combined_search_results.csv")
+PASTA_ENTRADA = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/search_results")
+ARQUIVO_SAIDA = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/analysis/combined_search_results.csv")
 
 
 def ler_csv_robusto(caminho: Path) -> pd.DataFrame:

@@ -15,8 +15,8 @@ import pandas as pd
 from pathlib import Path
 
 # ---- Configurações (ajuste se necessário) ----
-ARQUIVO_ENTRADA = Path("/home/thcaballicare/medgemma-prisma-review/analysis/combined_search_results.csv")
-ARQUIVO_SAIDA = Path("/home/thcaballicare/medgemma-prisma-review/screening/identified.csv")
+ARQUIVO_ENTRADA = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/analysis/combined_search_results.csv")
+ARQUIVO_SAIDA = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/screening/identified.csv")
 
 # Prefixos de base de dados esperados no nome do arquivo de origem
 BASES_CONHECIDAS = ("arxiv", "pubmed", "semanticscholar", "crossref_acm")

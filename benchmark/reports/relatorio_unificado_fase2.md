@@ -12,7 +12,7 @@ MedGemma 1.5 4B-it · pneumonia em raio-X de tórax (BRAX v1.1.0) · Estágios 0
 | Seed | 3407 (dataset, split, treino, confirmação, avaliação) |
 | Teste | 241 imagens (201 pos / 40 neg · 121 pacientes) — idêntico à Fase 1, runner byte-idêntico |
 | Vencedor do treino | checkpoint-3654 (≡ adapter_final, que também traz o processor) |
-| Repo | `medgemma-prisma-review` 0.3.0 — commit `7441ff2` (push + Git LFS) |
+| Repo | `ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax` 0.3.0 — commit `7441ff2` (push + Git LFS) |
 | Artigo (1ª versão) | `MedGemma_SBC 14.12.2026.pdf` (32 págs) — em `results/appendix/` da repo |
 | Gerado em | 2026-12-15 23:38:13 (local) por `build_fase2_unified_report.py` |
 
@@ -230,7 +230,7 @@ reports/              Relatorio_Unificado_Fase2.md (este) · Relatorio_Treinamen
                       fase2_final_report.md · fig_perda_lr_fase2.png · stage0 · example inspection
 ```
 
-### Repo (`medgemma-prisma-review` 0.3.0 — `7441ff2`)
+### Repo (`ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax` 0.3.0 — `7441ff2`)
 
 | Caminho no repo | Conteúdo |
 |---|---|

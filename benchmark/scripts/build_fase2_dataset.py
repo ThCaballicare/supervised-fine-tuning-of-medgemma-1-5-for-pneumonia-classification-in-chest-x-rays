@@ -39,7 +39,7 @@ from pathlib import Path
 
 BRAX = Path("/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0")
 MASTER = BRAX / "master_spreadsheet_update.csv"
-REPO_MANIFESTS = Path("/home/thcaballicare/medgemma-prisma-review/benchmark/manifests")
+REPO_MANIFESTS = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/benchmark/manifests")
 BLACKLIST_FILE = REPO_MANIFESTS / "excluded_patient_ids.txt"
 TEST_MANIFEST = REPO_MANIFESTS / "fase1_test_manifest.csv"
 

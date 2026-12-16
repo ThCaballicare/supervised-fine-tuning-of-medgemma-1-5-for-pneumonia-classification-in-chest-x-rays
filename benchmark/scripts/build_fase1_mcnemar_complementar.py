@@ -15,7 +15,7 @@ import csv
 from math import comb
 from pathlib import Path
 
-REPO = Path("/home/thcaballicare/medgemma-prisma-review")
+REPO = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax")
 PRED = REPO / "results/statistics"
 OUT = REPO / "results/tables/table_fase1_mcnemar_complementar.csv"
 

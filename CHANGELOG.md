@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.9] - 2026-12-15
+
+### Changed
+
+- **Repositório renomeado para o título do artigo**: `medgemma-prisma-review` → `ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax` (cláusula principal do título pt-BR, 94 chars — o subtítulo não cabe no limite de 100 do GitHub); renomeado no GitHub (`ThCaballicare`, owner canônico; `Thiago-R23/medgemma-prisma-review` é redirect da mesma repo), descrição em inglês definida e pasta local renomeada com `git remote` atualizado
+- **24 referências ao nome antigo atualizadas** (READMEs, docs, scripts com caminho embutido) — paridade tree↔repo mantida nos 5 scripts afetados (`936bfdfb` · `f42fd613` · `a71ead28` · `8e389efa` · `9687ca51`) e `build_fase1_mcnemar_complementar.py` reexecutado com o caminho novo
+- **`README.md` principal reescrito em inglês** com o título internacionalizado: *"Supervised Fine-Tuning of MedGemma 1.5 for Pneumonia Classification in Chest X-rays: Performance and Inference Cost on an Edge Device"*; política de idioma declarada no topo (documentos de primeiro nível em EN; relatórios/compêndios em pt-BR como textos secundários); `benchmark/` adicionado à árvore do mapa; links oficiais corrigidos para o owner `ThCaballicare`
+
 ## [0.3.8] - 2026-12-15
 
 ### Changed

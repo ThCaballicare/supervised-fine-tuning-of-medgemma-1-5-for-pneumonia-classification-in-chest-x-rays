@@ -1,14 +1,14 @@
 # Análise Local de Radiografias de Tórax via Vision-Language Models: Uma Arquitetura baseada em MedGemma e llama.cpp para Triagem de Pneumonia
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-medgemma--prisma--review-blue?style=for-the-badge&logo=github)](https://github.com/Thiago-R23/medgemma-prisma-review)
-[![PRISMA 2020](https://img.shields.io/badge/PRISMA-2020%20Compliant-green?style=for-the-badge)](https://github.com/Thiago-R23/medgemma-prisma-review)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-open-blue?style=for-the-badge&logo=github)](https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax)
+[![PRISMA 2020](https://img.shields.io/badge/PRISMA-2020%20Compliant-green?style=for-the-badge)](https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax)
 [![License](https://img.shields.io/badge/License-MIT-orange?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 [![C++](https://img.shields.io/badge/C++-llama.cpp-red?style=for-the-badge&logo=cplusplus)](https://github.com/ggerganov/llama.cpp)
 
 > **Documento Mestre do Repositório (`README.md`)**  
-> Apresentação pública, arquitetura geral, governança de dados e mapa de navegação metodológica do projeto **`medgemma-prisma-review`**.  
-> **Link do Repositório Oficial no GitHub:** [https://github.com/Thiago-R23/medgemma-prisma-review](https://github.com/Thiago-R23/medgemma-prisma-review)
+> Apresentação pública, arquitetura geral, governança de dados e mapa de navegação metodológica do projeto **`ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax`**.  
+> **Link do Repositório Oficial no GitHub:** [https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax](https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax)
 
 ---
 
@@ -126,7 +126,7 @@ $$
 O repositório está organizado em **14 diretórios especializados**, cada um respondendo a uma pergunta metodológica fundamental:
 
 ```text
-medgemma-prisma-review/
+ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/
 │
 ├── protocol/                 # O que planejamos fazer? (Protocolo PRISMA-P e RQs)
 ├── search_strategies/        # Como procuramos? (Strings e APIs das 5 bases)
@@ -184,7 +184,7 @@ medgemma-prisma-review/
 
 ## 🔗 6. Links e Referências Rápidas
 
-- **Repositório Oficial no GitHub:** [https://github.com/Thiago-R23/medgemma-prisma-review](https://github.com/Thiago-R23/medgemma-prisma-review)
+- **Repositório Oficial no GitHub:** [https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax](https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax)
 - **Guia Metodológico Completo:** [`docs/methodology.md`](docs/methodology.md)
 - **Guia de Reprodutibilidade:** [`docs/reproducibility.md`](docs/reproducibility.md)
 - **Referências BibTeX:** [`bibliography/references.bib`](bibliography/references.bib)

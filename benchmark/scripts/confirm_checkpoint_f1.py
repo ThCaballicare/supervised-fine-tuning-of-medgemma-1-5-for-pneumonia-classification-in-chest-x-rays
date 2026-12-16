@@ -32,7 +32,7 @@ from pathlib import Path
 
 BASE = Path("/home/thcaballicare/benchmarks/medgemma_fase2_base")
 BRAX = Path("/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0")
-FASE1_SCRIPTS = "/home/thcaballicare/medgemma-prisma-review/benchmark/scripts"
+FASE1_SCRIPTS = "/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/benchmark/scripts"
 sys.path.insert(0, FASE1_SCRIPTS)
 from run_fase1_benchmark import PROMPT_TEMPLATE, parse_structured_output  # noqa: E402
 

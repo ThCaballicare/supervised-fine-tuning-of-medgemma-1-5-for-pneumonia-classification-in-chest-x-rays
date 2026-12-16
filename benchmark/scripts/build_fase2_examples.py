@@ -27,7 +27,7 @@ REPORTS = BASE / "reports"
 BRAX = "/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0"
 SEED = 3407
 
-FASE1_SCRIPTS = "/home/thcaballicare/medgemma-prisma-review/benchmark/scripts"
+FASE1_SCRIPTS = "/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/benchmark/scripts"
 sys.path.insert(0, FASE1_SCRIPTS)
 from run_fase1_benchmark import (  # noqa: E402
     PROMPT_TEMPLATE, POS_TERMS, NEG_TERMS, parse_structured_output,
