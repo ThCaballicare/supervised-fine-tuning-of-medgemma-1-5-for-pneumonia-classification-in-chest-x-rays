@@ -1,0 +1,6 @@
+369db160ef9a330403a95d60f000e4f76ffa33baceb15ec5d8fa56cafebe9dc7  results/fase2_sft/gguf/medgemma-fase2-F16.gguf
+c4f0975286607f7883aca42873a8666c40c04e21919b53f2b7f8ea2535170b02  results/fase2_sft/gguf/medgemma-fase2-Q4_K_M.gguf
+69bbc67bd3e3e0566fcbb5a5e554abf489b160dd606c0bf012b093c6e9639160  results/fase2_sft/gguf/medgemma-fase2-UD-equiv-Q4_K_XL.gguf
+e852914d5ba02fa423e00117777aec5c0dadf59a0d87b10153b6be4ca4b52599  results/fase2_sft/gguf/mmproj-medgemma-fase2-F16.gguf
+5cfd092673f75ba171c12957306a44378b686f9f933a6143f92f9970383e8443  /home/thcaballicare/models/mmproj-medgemma-1.5-4b-F16.gguf
+e852914d5ba02fa423e00117777aec5c0dadf59a0d87b10153b6be4ca4b52599  results/fase2_sft/gguf/mmproj-medgemma-fase2-F16.gguf

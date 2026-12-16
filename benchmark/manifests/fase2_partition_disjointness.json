@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-15T23:12:14.992304",
+  "unit": "PatientID",
+  "counts": {
+    "train": 11787,
+    "val": 1711,
+    "test": 121,
+    "blacklist": 402
+  },
+  "checks": {
+    "train_disjoint_val": true,
+    "train_disjoint_test": true,
+    "val_disjoint_test": true,
+    "test_subset_of_blacklist": true,
+    "train_subset_of_complement_blacklist": true,
+    "val_subset_of_complement_blacklist": true
+  },
+  "overlaps": {
+    "train_val": [],
+    "train_test": [],
+    "val_test": []
+  }
+}

@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.4] - 2026-12-15
+
+### Added
+
+- Auditagem tipo a tipo (json/csv/pdf/scripts/doc/md/txt/jsonl) fechou as últimas lacunas:
+  - `benchmark/manifests/`: `fase2_partition_disjointness.json` (val∩test=∅), `SHA256SUMS_fase2.txt` (gate de hashes dos GGUF), `ud_tensor_recipe_phase1.txt` e `ud_tensor_map_fase2_result.txt` (mapa de 444 tensores + remaps)
+  - `benchmark/reports/`: `fase2_stage0_environment.md` e `fase2_example_inspection.md`
+  - `results/appendix/genmini1_relatorio_fase1.pdf` — fonte externa citada na rastreabilidade do artigo
+
+### Verified
+
+- `relatorio_tecnico_benchmark_fase1.md` ≡ cópia local renomeada (hash idêntico); artigo SBC ≡ `MedGemma_SBC 14.12.2026.pdf` do workspace (`66d83376…`); 4+2+1 PDFs e 26 scripts conferem um a um; `Relatorio_Tecnico_Benchmark_BRAX_v1.1.0.docx` presente desde 0.2.0
+
 ## [0.3.3] - 2026-12-15
 
 ### Added
