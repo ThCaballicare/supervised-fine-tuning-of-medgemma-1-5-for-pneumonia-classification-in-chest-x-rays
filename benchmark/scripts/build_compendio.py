@@ -8,7 +8,7 @@ import os
 import statistics as st
 from datetime import datetime
 
-BASE = "/home/thcaballicare/benchmarks/medgemma_fase1_base"
+BASE = os.path.expanduser("~/benchmarks/medgemma_fase1_base")
 RES = os.path.join(BASE, "results")
 OUT_PDF = os.path.join(BASE, "reports", "fase1_compendio_unificado.pdf")
 ACCENT = "#1a3a5c"

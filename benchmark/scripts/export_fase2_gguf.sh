@@ -15,10 +15,10 @@
 # ============================================================================
 set -euo pipefail
 
-BASE=/home/thcaballicare/benchmarks/medgemma_fase2_base
-LLAMA=/home/thcaballicare/llama.cpp
-UD_REF=/home/thcaballicare/models/unsloth-gguf/medgemma-1.5-4b-it-UD-Q4_K_XL.gguf
-MMPROJ_F1=/home/thcaballicare/models/mmproj-medgemma-1.5-4b-F16.gguf
+BASE=$HOME/benchmarks/medgemma_fase2_base
+LLAMA=$HOME/llama.cpp
+UD_REF=$HOME/models/unsloth-gguf/medgemma-1.5-4b-it-UD-Q4_K_XL.gguf
+MMPROJ_F1=$HOME/models/mmproj-medgemma-1.5-4b-F16.gguf
 
 MERGED="${1:-$BASE/results/fase2_sft/merged_hf}"
 OUT="${2:-$BASE/results/fase2_sft/gguf}"

@@ -1,14 +1,14 @@
 # Supervised Fine-Tuning of MedGemma 1.5 for Pneumonia Classification in Chest X-rays: Performance and Inference Cost on an Edge Device
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-open-blue?style=for-the-badge&logo=github)](https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax)
-[![PRISMA 2020](https://img.shields.io/badge/PRISMA-2020%20Compliant-green?style=for-the-badge)](https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-open-blue?style=for-the-badge&logo=github)](./)
+[![PRISMA 2020](https://img.shields.io/badge/PRISMA-2020%20Compliant-green?style=for-the-badge)](./)
 [![License](https://img.shields.io/badge/License-MIT-orange?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 [![C++](https://img.shields.io/badge/C++-llama.cpp-red?style=for-the-badge&logo=cplusplus)](https://github.com/ggerganov/llama.cpp)
 
 > **Master Repository Document (`README.md`)**
-> Public presentation, overall architecture, data governance and methodological navigation map of the project **`ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax`** — named after the manuscript's own title (pt-BR: *"Ajuste supervisionado do MedGemma 1.5 para classificação de pneumonia em radiografias de tórax: desempenho e custo de inferência em dispositivo de borda"*).
-> **Official GitHub link:** [https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax](https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax)
+> Public presentation, overall architecture, data governance and methodological navigation map of the project **`supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays`** — named after the manuscript's own title (pt-BR: *"Ajuste supervisionado do MedGemma 1.5 para classificação de pneumonia em radiografias de tórax: desempenho e custo de inferência em dispositivo de borda"*).
+> **Official GitHub link:** this repository(./)
 > Language policy: the top-level documents of this repository are in **English**; the benchmark reports, compendia and logs are kept in **pt-BR** as secondary texts.
 
 ---
@@ -127,7 +127,7 @@ $$
 The repository is organized into **15 specialized directories**, each answering one fundamental methodological question:
 
 ```text
-ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/
+supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays/
 │
 ├── protocol/                 # What did we plan? (PRISMA-P protocol and RQs)
 ├── search_strategies/        # How did we search? (Strings and APIs of the 5 databases)
@@ -187,7 +187,7 @@ ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiogr
 
 ## 🔗 6. Quick Links and References
 
-- **Official GitHub repository:** [https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax](https://github.com/ThCaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax)
+- **Official GitHub repository:** this repository(./)
 - **Full Methodology Guide:** [`docs/docs_methodology.md`](docs/docs_methodology.md)
 - **Reproducibility Guide:** [`docs/docs_reproducibility.md`](docs/docs_reproducibility.md)
 - **BibTeX References:** [`bibliography/references.bib`](bibliography/references.bib)

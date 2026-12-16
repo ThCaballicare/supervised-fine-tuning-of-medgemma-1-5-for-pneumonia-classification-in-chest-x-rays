@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+import os
 scripts/derive_ud_recipe.py — Fase 2, Estágio 4 (apoio)
 Extrai, do GGUF UD-Q4_K_XL da Fase 1, o mapa tensor→tipo e emite uma receita
 `--tensor-type-file` para o `llama-quantize` (paridade de receita por construção:
@@ -10,7 +11,7 @@ lido em tempo real de `llama-quantize --help` (auto-adaptável ao build).
 
 Uso:
   python3 scripts/derive_ud_recipe.py \
-      /home/thcaballicare/models/unsloth-gguf/medgemma-1.5-4b-it-UD-Q4_K_XL.gguf \
+      ~/models/unsloth-gguf/medgemma-1.5-4b-it-UD-Q4_K_XL.gguf \
       manifests/ud_tensor_recipe_phase1.txt
 """
 
@@ -21,7 +22,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-LLAMA_QUANTIZE = "/home/thcaballicare/llama.cpp/build/bin/llama-quantize"
+LLAMA_QUANTIZE = os.path.expanduser("~/llama.cpp/build/bin/llama-quantize")
 
 # Parser de override do build b12842 (sondado em 2026-12-13): aceita
 # F32/BF16/Q2_K…Q8_0/IQxx SEM sufixo; REJEITA os sufixos _S/_M/_L

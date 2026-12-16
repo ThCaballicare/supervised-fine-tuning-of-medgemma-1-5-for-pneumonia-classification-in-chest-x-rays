@@ -16,8 +16,8 @@ import sys
 import time
 from pathlib import Path
 
-BASE = Path("/home/thcaballicare/benchmarks/medgemma_fase2_base")
-MODEL = "/home/thcaballicare/models/medgemma-1.5-4b-it"
+BASE = Path(os.path.expanduser("~/benchmarks/medgemma_fase2_base"))
+MODEL = os.path.expanduser("~/models/medgemma-1.5-4b-it")
 sys.path.insert(0, str(BASE / "scripts"))
 
 from train_fase2_sft import (MAX_LEN, make_collator, open_image_rgb,  # noqa: E402
@@ -116,3 +116,4 @@ for workers in (2, 4):
 
 print("\n== CHECK:", "APROVADO" if ok else "COM FALHAS", "==")
 sys.exit(0 if ok else 1)
+import os

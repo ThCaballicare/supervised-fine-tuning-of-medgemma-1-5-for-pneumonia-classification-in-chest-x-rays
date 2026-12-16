@@ -14,8 +14,8 @@ import json
 import os
 from datetime import datetime
 
-BASE = "/home/thcaballicare/benchmarks/medgemma_fase2_base"
-BASE1 = "/home/thcaballicare/benchmarks/medgemma_fase1_base"
+BASE = os.path.expanduser("~/benchmarks/medgemma_fase2_base")
+BASE1 = os.path.expanduser("~/benchmarks/medgemma_fase1_base")
 RES = os.path.join(BASE, "results")
 OUT = os.path.join(BASE, "reports", "Relatorio_Unificado_Fase2.md")
 
@@ -124,7 +124,7 @@ def main():
     A("| Seed | 3407 (dataset, split, treino, confirmação, avaliação) |")
     A("| Teste | 241 imagens (201 pos / 40 neg · 121 pacientes) — idêntico à Fase 1, runner byte-idêntico |")
     A("| Vencedor do treino | " + ts["winner"] + " |")
-    A("| Repo | `ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax` 0.3.0 — commit `7441ff2` (push + Git LFS) |")
+    A("| Repo | `supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays` 0.3.0 — commit `7441ff2` (push + Git LFS) |")
     A("| Artigo (1ª versão) | `MedGemma_SBC 14.12.2026.pdf` (32 págs) — em `results/appendix/` da repo |")
     A("| Gerado em | " + datetime.now().strftime("%Y-%m-%d %H:%M:%S") + " (local) por `build_fase2_unified_report.py` |")
     A("")
@@ -393,7 +393,7 @@ def main():
     A("                      fase2_final_report.md · fig_perda_lr_fase2.png · stage0 · example inspection")
     A("```")
     A("")
-    A("### Repo (`ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax` 0.3.0 — `7441ff2`)\n")
+    A("### Repo (`supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays` 0.3.0 — `7441ff2`)\n")
     A("| Caminho no repo | Conteúdo |")
     A("|---|---|")
     A("| `results/tables/table_fase2_overall_metrics_{q4_k_m,ud_q4_k_xl}.csv` | métricas oficiais por variante (todas as linhas, com hw) |")

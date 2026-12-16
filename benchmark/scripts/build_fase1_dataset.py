@@ -32,8 +32,8 @@ except ImportError:
 SEED = 3407
 N_PATIENTS_POS = 100
 
-ROOT = "/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0"
-OUT = "/home/thcaballicare/benchmarks/medgemma_fase1_base"
+ROOT = os.path.expanduser("~/Documents/physionet.org/files/brax/1.1.0")
+OUT = os.path.expanduser("~/benchmarks/medgemma_fase1_base")
 CSV_MASTER = os.path.join(ROOT, "master_spreadsheet_update.csv")
 
 MANIFEST_DIR = os.path.join(OUT, "manifests")

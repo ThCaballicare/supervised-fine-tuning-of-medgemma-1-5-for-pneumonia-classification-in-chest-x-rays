@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+import os
 scripts/build_fase2_examples.py — Fase 2, Estágio 2
 Monta os exemplos de treino/validação (JSONL) a partir dos manifestos do Estágio 1:
 
@@ -21,13 +22,13 @@ import json
 import sys
 from pathlib import Path
 
-BASE = Path("/home/thcaballicare/benchmarks/medgemma_fase2_base")
+BASE = Path(os.path.expanduser("~/benchmarks/medgemma_fase2_base"))
 MANIFESTS = BASE / "manifests"
 REPORTS = BASE / "reports"
-BRAX = "/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0"
+BRAX = os.path.expanduser("~/Documents/physionet.org/files/brax/1.1.0")
 SEED = 3407
 
-FASE1_SCRIPTS = "/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/benchmark/scripts"
+FASE1_SCRIPTS = os.path.expanduser("~/supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays/benchmark/scripts")
 sys.path.insert(0, FASE1_SCRIPTS)
 from run_fase1_benchmark import (  # noqa: E402
     PROMPT_TEMPLATE, POS_TERMS, NEG_TERMS, parse_structured_output,

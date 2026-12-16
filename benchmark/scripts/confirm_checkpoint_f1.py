@@ -30,9 +30,9 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-BASE = Path("/home/thcaballicare/benchmarks/medgemma_fase2_base")
-BRAX = Path("/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0")
-FASE1_SCRIPTS = "/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/benchmark/scripts"
+BASE = Path(os.path.expanduser("~/benchmarks/medgemma_fase2_base"))
+BRAX = Path(os.path.expanduser("~/Documents/physionet.org/files/brax/1.1.0"))
+FASE1_SCRIPTS = os.path.expanduser("~/supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays/benchmark/scripts")
 sys.path.insert(0, FASE1_SCRIPTS)
 from run_fase1_benchmark import PROMPT_TEMPLATE, parse_structured_output  # noqa: E402
 
@@ -75,8 +75,8 @@ def run_llama_cli(bin_path: str, model: str, mmproj: str, image: str, timeout: f
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--gguf", required=True)
-    ap.add_argument("--mmproj", default="/home/thcaballicare/models/mmproj-medgemma-1.5-4b-F16.gguf")
-    ap.add_argument("--llama-bin", default="/home/thcaballicare/llama.cpp/build/bin/llama-cli")
+    ap.add_argument("--mmproj", default=os.path.expanduser("~/models/mmproj-medgemma-1.5-4b-F16.gguf"))
+    ap.add_argument("--llama-bin", default=os.path.expanduser("~/llama.cpp/build/bin/llama-cli"))
     ap.add_argument("--label", required=True)
     ap.add_argument("--manifest", default=str(BASE / "manifests/fase2_val_manifest.csv"))
     ap.add_argument("--limit-pos", type=int, default=250)

@@ -55,7 +55,7 @@ from Bio import Entrez, Medline
 # ----------------------------------------------------------------------
 # CONFIGURAÇÕES — AJUSTE AQUI
 # ----------------------------------------------------------------------
-ENTREZ_EMAIL = "thiagorc2312@gmail.com"   # <<< OBRIGATÓRIO: troque pelo seu e-mail
+ENTREZ_EMAIL = "anonymous@example.com"   # <<< OBRIGATÓRIO: troque pelo seu e-mail
 ENTREZ_API_KEY = None                     # <<< opcional: "sua_api_key_aqui"
 
 BATCH_SIZE = 200            # nº de registros buscados por requisição (efetch)

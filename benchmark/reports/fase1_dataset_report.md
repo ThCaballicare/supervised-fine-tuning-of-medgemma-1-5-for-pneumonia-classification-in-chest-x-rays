@@ -68,7 +68,7 @@ Excluídos por PNG ausente/ilegível: 58 registros positivos e 2 negativos (list
 
 ## 7. Próximos passos (execução do benchmark)
 
-a) rsync de `~/benchmarks/medgemma_fase1_base/` para `thcaballicare@192.168.1.8` (Jetson Orin Nano 8 GB);
+a) rsync de `~/benchmarks/medgemma_fase1_base/` para `user@192.168.1.8` (Jetson Orin Nano 8 GB);
 b) modo de energia 15 W (`sudo nvpmodel -m 0`);
 c) 241 imagens × 3 rodadas × 4 motores (host BF16/Q4_K_M; Jetson Q4_K_M/UD-Q4_K_XL) com telemetria (latência, tokens/s, consumo) em `results/`;
 d) métricas clínicas (sensibilidade, especificidade, AUC) zero-shot;

@@ -1,4 +1,5 @@
 """
+import os
 Script para unir todos os arquivos .csv de uma pasta em um único arquivo CSV.
 
 Uso:
@@ -9,8 +10,8 @@ import pandas as pd
 from pathlib import Path
 
 # ---- Configurações (ajuste se necessário) ----
-PASTA_ENTRADA = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/search_results")
-ARQUIVO_SAIDA = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/analysis/combined_search_results.csv")
+PASTA_ENTRADA = Path(os.path.expanduser("~/supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays/search_results"))
+ARQUIVO_SAIDA = Path(os.path.expanduser("~/supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays/analysis/combined_search_results.csv"))
 
 
 def ler_csv_robusto(caminho: Path) -> pd.DataFrame:

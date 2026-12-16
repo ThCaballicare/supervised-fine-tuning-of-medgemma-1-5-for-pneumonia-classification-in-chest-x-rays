@@ -11,11 +11,12 @@ análises pareadas Q4_K_M × UD-Q4_K_XL citadas no manuscrito:
 
 Saída: results/tables/table_fase1_mcnemar_complementar.csv (stdlib apenas).
 """
+import os
 import csv
 from math import comb
 from pathlib import Path
 
-REPO = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax")
+REPO = Path(os.path.expanduser("~/supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays"))
 PRED = REPO / "results/statistics"
 OUT = REPO / "results/tables/table_fase1_mcnemar_complementar.csv"
 

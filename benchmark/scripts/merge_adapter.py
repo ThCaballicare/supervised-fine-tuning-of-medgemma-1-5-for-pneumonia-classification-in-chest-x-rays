@@ -9,7 +9,7 @@ Predefinição em CPU (128 GB de RAM) para não depender da GPU livre.
 Uso:
   venv_train/bin/python scripts/merge_adapter.py \
       --adapter results/fase2_sft/run_v1/adapter_final \
-      --base /home/thcaballicare/models/medgemma-1.5-4b-it \
+      --base ~/models/medgemma-1.5-4b-it \
       --out results/fase2_sft/merged_hf
 """
 
@@ -21,7 +21,7 @@ from pathlib import Path
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--adapter", required=True)
-    ap.add_argument("--base", default="/home/thcaballicare/models/medgemma-1.5-4b-it")
+    ap.add_argument("--base", default=os.path.expanduser("~/models/medgemma-1.5-4b-it"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--device", default="cpu", choices=["cpu", "cuda"])
     args = ap.parse_args()
@@ -55,3 +55,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+import os

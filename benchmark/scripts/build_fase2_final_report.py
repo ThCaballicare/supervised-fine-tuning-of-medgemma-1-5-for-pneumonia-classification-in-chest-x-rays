@@ -13,8 +13,8 @@ import math
 import os
 from datetime import datetime
 
-BASE = "/home/thcaballicare/benchmarks/medgemma_fase2_base"
-BASE1 = "/home/thcaballicare/benchmarks/medgemma_fase1_base"
+BASE = os.path.expanduser("~/benchmarks/medgemma_fase2_base")
+BASE1 = os.path.expanduser("~/benchmarks/medgemma_fase1_base")
 RES = os.path.join(BASE, "results")
 VARIANTS = {"jetson_q4_k_m": "llama.cpp Q4_K_M", "jetson_ud_q4_k_xl": "UD-equiv Q4_K_XL"}
 OUT_PDF = os.path.join(BASE, "reports", "fase2_final_report.pdf")

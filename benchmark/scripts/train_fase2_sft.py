@@ -44,7 +44,7 @@ Uso (GPU livre):
   venv_train/bin/python scripts/train_fase2_sft.py \
       --train-jsonl manifests/fase2_examples_train.jsonl \
       --val-jsonl   manifests/fase2_examples_val.jsonl \
-      --model /home/thcaballicare/models/medgemma-1.5-4b-it \
+      --model ~/models/medgemma-1.5-4b-it \
       --out results/fase2_sft/run_v1
 """
 
@@ -68,7 +68,7 @@ try:
 except ImportError:      # máquina sem unsloth: caminho PEFT segue válido
     unsloth = None
 
-BASE = Path("/home/thcaballicare/benchmarks/medgemma_fase2_base")
+BASE = Path(os.path.expanduser("~/benchmarks/medgemma_fase2_base"))
 
 MAX_LEN = 4096
 MICRO_BATCH = 2
@@ -380,7 +380,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--train-jsonl", default=str(BASE / "manifests/fase2_examples_train.jsonl"))
     ap.add_argument("--val-jsonl", default=str(BASE / "manifests/fase2_examples_val.jsonl"))
-    ap.add_argument("--model", default="/home/thcaballicare/models/medgemma-1.5-4b-it")
+    ap.add_argument("--model", default=os.path.expanduser("~/models/medgemma-1.5-4b-it"))
     ap.add_argument("--out", default=str(BASE / "results/fase2_sft/run_v1"))
     ap.add_argument("--engine", choices=["auto", "peft", "unsloth"], default="auto")
     ap.add_argument("--smoke", type=int, default=0, metavar="PASSOS",

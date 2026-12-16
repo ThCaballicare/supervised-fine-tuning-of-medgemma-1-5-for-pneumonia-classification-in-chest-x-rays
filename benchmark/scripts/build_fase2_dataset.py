@@ -37,13 +37,13 @@ import random
 from datetime import datetime, timezone
 from pathlib import Path
 
-BRAX = Path("/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0")
+BRAX = Path(os.path.expanduser("~/Documents/physionet.org/files/brax/1.1.0"))
 MASTER = BRAX / "master_spreadsheet_update.csv"
-REPO_MANIFESTS = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/benchmark/manifests")
+REPO_MANIFESTS = Path(os.path.expanduser("~/supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays/benchmark/manifests"))
 BLACKLIST_FILE = REPO_MANIFESTS / "excluded_patient_ids.txt"
 TEST_MANIFEST = REPO_MANIFESTS / "fase1_test_manifest.csv"
 
-OUT_DIR = Path("/home/thcaballicare/benchmarks/medgemma_fase2_base/manifests")
+OUT_DIR = Path(os.path.expanduser("~/benchmarks/medgemma_fase2_base/manifests"))
 SEED = 3407
 RATIO_NEG_POS = 3
 VAL_FRACTION = 0.10

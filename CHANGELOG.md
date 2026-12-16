@@ -1,12 +1,21 @@
 # Changelog
 
+## [0.4.0] - 2026-12-15
+
+### Changed
+
+- **Repositório renomeado para o slug em inglês**: `supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays` (84 chars, dentro do limite do GitHub); pasta local, `git remote` e referências internas atualizadas
+- **Anonimização completa**: caminhos embutidos nos scripts viram `~`/`expanduser`/`$HOME`/`$USER` (repo + árvores, paridade tree↔repo re-verificada por sha256); alvos ssh `user@192.168.1.50`; artefatos (audits, `SHA256SUMS`, JSONL de exemplos, sumários, relatório técnico) limpos; 5 zips LFS reconstruídos com membros limpos; `LICENSE` sem nome; READMEs sem URLs com owner; menções históricas deste changelog suavizadas
+- **Histórico git anonimizado**: `git-filter-repo` + mailmap (fora do repo) unificando as duas identidades históricas — nome/e-mail pessoais e a noreply da conta — em `Anonymous <anonymous@users.noreply.github.com>`; force-push para `origin/main`
+- **Artigo (PDF)**: metadados limpos; link atualizado no corpo fica a cargo do autor
+
 ## [0.3.9] - 2026-12-15
 
 ### Changed
 
-- **Repositório renomeado para o título do artigo**: `medgemma-prisma-review` → `ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax` (cláusula principal do título pt-BR, 94 chars — o subtítulo não cabe no limite de 100 do GitHub); renomeado no GitHub (`ThCaballicare`, owner canônico; `Thiago-R23/medgemma-prisma-review` é redirect da mesma repo), descrição em inglês definida e pasta local renomeada com `git remote` atualizado
+- **Repositório renomeado para o título do artigo**: `medgemma-prisma-review` → `supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays` (cláusula principal do título pt-BR, 94 chars — o subtítulo não cabe no limite de 100 do GitHub); renomeado no GitHub (owner canônico mantido na conta GitHub; redirect da mesma repo), descrição em inglês definida e pasta local renomeada com `git remote` atualizado
 - **24 referências ao nome antigo atualizadas** (READMEs, docs, scripts com caminho embutido) — paridade tree↔repo mantida nos 5 scripts afetados (`936bfdfb` · `f42fd613` · `a71ead28` · `8e389efa` · `9687ca51`) e `build_fase1_mcnemar_complementar.py` reexecutado com o caminho novo
-- **`README.md` principal reescrito em inglês** com o título internacionalizado: *"Supervised Fine-Tuning of MedGemma 1.5 for Pneumonia Classification in Chest X-rays: Performance and Inference Cost on an Edge Device"*; política de idioma declarada no topo (documentos de primeiro nível em EN; relatórios/compêndios em pt-BR como textos secundários); `benchmark/` adicionado à árvore do mapa; links oficiais corrigidos para o owner `ThCaballicare`
+- **`README.md` principal reescrito em inglês** com o título internacionalizado: *"Supervised Fine-Tuning of MedGemma 1.5 for Pneumonia Classification in Chest X-rays: Performance and Inference Cost on an Edge Device"*; política de idioma declarada no topo (documentos de primeiro nível em EN; relatórios/compêndios em pt-BR como textos secundários); `benchmark/` adicionado à árvore do mapa; links oficiais corrigidos
 
 ## [0.3.8] - 2026-12-15
 

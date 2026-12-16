@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Smoke test (CPU) do Estágio 3 — valida imports e a premissa de masking
 (prompt-only é prefixo exato do encode completo) antes do treino na GPU."""
+import os
 import json
 import sys
 from pathlib import Path
 
-BASE = Path("/home/thcaballicare/benchmarks/medgemma_fase2_base")
-MODEL = "/home/thcaballicare/models/medgemma-1.5-4b-it"
+BASE = Path(os.path.expanduser("~/benchmarks/medgemma_fase2_base"))
+MODEL = os.path.expanduser("~/models/medgemma-1.5-4b-it")
 
 ok = True
 

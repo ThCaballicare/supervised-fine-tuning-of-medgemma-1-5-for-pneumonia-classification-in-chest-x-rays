@@ -90,10 +90,10 @@ O script `scripts/run_fase1_benchmark.py` (atualmente em execução no Jetson de
 1. **Ajustar permissões e transferir resultados do Jetson (`192.168.1.50`) para o Host (`thx570`):**
    ```bash
    # No Jetson:
-   sudo chown -R thcaballicare:thcaballicare /home/thcaballicare/benchmarks/medgemma_fase1_base/results
+   sudo chown -R user:user ~/benchmarks/medgemma_fase1_base/results
 
    # No Host:
-   rsync -avz --progress thcaballicare@192.168.1.50:~/benchmarks/medgemma_fase1_base/results/ ~/benchmarks/medgemma_fase1_base/results/
+   rsync -avz --progress user@192.168.1.50:~/benchmarks/medgemma_fase1_base/results/ ~/benchmarks/medgemma_fase1_base/results/
    ```
 2. **Executar as variantes de referência no Host (`thx570`):** Rodar `host_q4_k_m` e `host_bf16` sobre o mesmo `fase1_test_manifest.csv` para fechar a comparação pareada da Fase 1.
 3. **Atualizar a Seção 4 do Artigo e iniciar a Fase 2 (SFT/QLoRA):** Utilizar exclusivamente os `PatientID`s fora de `excluded_patient_ids.txt` para o treinamento supervisionado na RTX 4090.

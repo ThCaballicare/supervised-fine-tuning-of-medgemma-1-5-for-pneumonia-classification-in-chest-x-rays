@@ -2,8 +2,8 @@
   "generated_at": "2026-12-13T01:03:48.503749+00:00",
   "seed": 3407,
   "stage": "fase2_estagio1",
-  "source_root": "/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0",
-  "master_spreadsheet": "/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0/master_spreadsheet_update.csv",
+  "source_root": "~/Documents/physionet.org/files/brax/1.1.0",
+  "master_spreadsheet": "~/Documents/physionet.org/files/brax/1.1.0/master_spreadsheet_update.csv",
   "inputs_sha256": {
     "master_spreadsheet_update.csv": "a6cc5a881c5bccee128552eb5b7a0b0d54b11fa65044498929a2d5e8896dc790",
     "excluded_patient_ids.txt": "c46dfa9502550014be5e3d0062915b69d3592f428f024e35dc31f797c96b3a97",

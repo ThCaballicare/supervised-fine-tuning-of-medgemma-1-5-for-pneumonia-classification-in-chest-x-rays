@@ -15,8 +15,8 @@ import pandas as pd
 from pathlib import Path
 
 # ---- Configurações (ajuste se necessário) ----
-ARQUIVO_ENTRADA = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/analysis/combined_search_results.csv")
-ARQUIVO_SAIDA = Path("/home/thcaballicare/ajuste-supervisionado-do-medgemma-1-5-para-classificacao-de-pneumonia-em-radiografias-de-torax/screening/identified.csv")
+ARQUIVO_ENTRADA = Path(os.path.expanduser("~/supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays/analysis/combined_search_results.csv"))
+ARQUIVO_SAIDA = Path(os.path.expanduser("~/supervised-fine-tuning-of-medgemma-1-5-for-pneumonia-classification-in-chest-x-rays/screening/identified.csv"))
 
 # Prefixos de base de dados esperados no nome do arquivo de origem
 BASES_CONHECIDAS = ("arxiv", "pubmed", "semanticscholar", "crossref_acm")
@@ -24,6 +24,7 @@ BASES_CONHECIDAS = ("arxiv", "pubmed", "semanticscholar", "crossref_acm")
 
 def extrair_base_topico(nome_arquivo: str) -> tuple[str, str]:
     """Extrai o nome da base e o tópico de busca a partir do nome do arquivo.
+import os
     Ex.: 'pubmed_2_IA_Radiologia.csv' -> ('pubmed', 'IA_Radiologia')
     """
     padrao = r'^(' + '|'.join(BASES_CONHECIDAS) + r')_\d+_(.+)\.csv$'

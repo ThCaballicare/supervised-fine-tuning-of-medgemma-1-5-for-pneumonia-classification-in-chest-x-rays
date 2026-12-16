@@ -12,7 +12,7 @@ from reportlab.lib.units import cm
 from reportlab.platypus import (Paragraph, SimpleDocTemplate, Spacer, Table,
                                 TableStyle, HRFlowable, PageBreak)
 
-BASE = "/home/thcaballicare/benchmarks/medgemma_fase1_base"
+BASE = os.path.expanduser("~/benchmarks/medgemma_fase1_base")
 OUT_PDF = os.path.join(BASE, "reports", "fase1_operational_report.pdf")
 ACCENT = colors.HexColor("#1a3a5c")
 
@@ -54,8 +54,8 @@ def main():
         out = subprocess.check_output(
             ["ssh", "-i", os.path.expanduser("~/.ssh/id_ed25519_audit"),
              "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "IdentitiesOnly=yes",
-             "thcaballicare@192.168.1.50",
-             "R=/home/thcaballicare/benchmarks/medgemma_fase1_base/results/jetson_q4_k_m;"
+             os.environ.get("USER", "user") + "@192.168.1.50",
+             "R=~/benchmarks/medgemma_fase1_base/results/jetson_q4_k_m;"
              "wc -l < $R/consolidated_predictions.jsonl 2>/dev/null;"
              "wc -l < $R/raw_runs.jsonl 2>/dev/null"],
             text=True).split()

@@ -4,7 +4,7 @@
 # Pensado para systemd-run --user --scope: sobrevive ao stop do strata
 # (KillMode=control-group mataria filhos diretos da sessão).
 set -euo pipefail
-cd /home/thcaballicare/benchmarks/medgemma_fase2_base
+cd $HOME/benchmarks/medgemma_fase2_base
 PY=venv_train/bin/python
 GGUF=results/fase2_sft/gguf/medgemma-fase2-Q4_K_M.gguf
 LOGDIR=results/fase2_confirm

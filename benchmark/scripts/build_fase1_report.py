@@ -13,7 +13,7 @@ from reportlab.lib.units import cm
 from reportlab.platypus import (Paragraph, SimpleDocTemplate, Spacer, Table,
                                 TableStyle, HRFlowable)
 
-BASE = "/home/thcaballicare/benchmarks/medgemma_fase1_base"
+BASE = os.path.expanduser("~/benchmarks/medgemma_fase1_base")
 OUT_PDF = os.path.join(BASE, "reports", "fase1_dataset_report.pdf")
 
 S = getSampleStyleSheet()
@@ -186,7 +186,7 @@ def main():
     # ---------- 7. Próximos passos ----------
     f.append(Paragraph("7. Próximos passos (execução do benchmark)", H2))
     f.append(Paragraph(
-        "a) <i>rsync</i> de <b>~/benchmarks/medgemma_fase1_base/</b> para <b>thcaballicare@192.168.1.8</b> "
+        "a) <i>rsync</i> de <b>~/benchmarks/medgemma_fase1_base/</b> para <b>user@192.168.1.8</b> "
         "(Jetson Orin Nano 8 GB); b) modo de energia 15 W (<i>sudo nvpmodel -m 0</i>); "
         f"c) 241 imagens × 3 rodadas × 4 motores (host BF16/Q4_K_M; Jetson Q4_K_M/UD-Q4_K_XL) com "
         "telemetria (latência, tokens/s, consumo) em <i>results/</i>; "

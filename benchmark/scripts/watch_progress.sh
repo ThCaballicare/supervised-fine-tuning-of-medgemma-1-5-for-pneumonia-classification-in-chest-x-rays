@@ -3,9 +3,9 @@
 # Uso:  bash ~/benchmarks/medgemma_fase1_base/scripts/watch_progress.sh
 #       bash ~/benchmarks/medgemma_fase1_base/scripts/watch_progress.sh jetson_ud_q4_k_xl
 SUB="${1:-jetson_q4_k_m}"
-B=/home/thcaballicare/benchmarks/medgemma_fase1_base/results
+B=$HOME/benchmarks/medgemma_fase1_base/results
 ssh -i ~/.ssh/id_ed25519_audit -o IdentitiesOnly=yes \
-  thcaballicare@192.168.1.50 \
+  ${USER}@192.168.1.50 \
   "tail -n 2 -F $B/$SUB/consolidated_predictions.jsonl" \
 | python3 -u -c '
 import sys, json

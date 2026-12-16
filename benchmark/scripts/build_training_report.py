@@ -20,7 +20,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-BASE = Path("/home/thcaballicare/benchmarks/medgemma_fase2_base")
+BASE = Path(os.path.expanduser("~/benchmarks/medgemma_fase2_base"))
 RES = BASE / "results/fase2_sft"
 RUN = RES / "run_v1"
 CONF = BASE / "results/fase2_confirm/q4_k_m_epoch3"

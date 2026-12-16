@@ -10,8 +10,8 @@ import json
 import os
 from datetime import datetime
 
-BASE = "/home/thcaballicare/benchmarks/medgemma_fase2_base"
-BASE1 = "/home/thcaballicare/benchmarks/medgemma_fase1_base"
+BASE = os.path.expanduser("~/benchmarks/medgemma_fase2_base")
+BASE1 = os.path.expanduser("~/benchmarks/medgemma_fase1_base")
 OUT = os.path.join(BASE, "results", "fase2_partition_disjointness.json")
 
 

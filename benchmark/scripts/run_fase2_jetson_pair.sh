@@ -14,11 +14,11 @@
 #  fixas no runner; as FASES se separam pela árvore, e os --model-label
 #  carries o rótulo da Fase 2.)
 set -u
-B2=/home/thcaballicare/benchmarks/medgemma_fase2_base
-B1=/home/thcaballicare/benchmarks/medgemma_fase1_base
+B2=$HOME/benchmarks/medgemma_fase2_base
+B1=$HOME/benchmarks/medgemma_fase1_base
 RUN="$B1/scripts/run_fase1_benchmark.py"
-S=/home/thcaballicare/llama.cpp/build/bin/llama-cli
-M=/home/thcaballicare/models/medgemma
+S=$HOME/llama.cpp/build/bin/llama-cli
+M=$HOME/models/medgemma
 
 echo "== regime energético (25 W MAXN_SUPER + jetson_clocks) =="
 MODE_TXT=$(nvpmodel -q 2>/dev/null | head -2)   # leitura sem root (registro)
@@ -52,5 +52,5 @@ sudo python3 "$RUN" \
   --mmproj "$M/mmproj-medgemma-1.5-4b-F16.gguf" \
   --repeats 3
 
-sudo chown -R thcaballicare:thcaballicare "$B2/results"
+sudo chown -R $USER:$USER "$B2/results"
 echo "== par da Fase 2 concluída — retomar no host para o Estágio 6 =="
