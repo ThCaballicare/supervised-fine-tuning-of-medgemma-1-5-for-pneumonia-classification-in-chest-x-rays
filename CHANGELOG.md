@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.1] - 2026-12-15
+
+### Changed
+
+- **README principal revertido para pt-BR no corpo**: apenas o **título** (H1) permanece em inglês — o título do artigo em *"Supervised Fine-Tuning of MedGemma 1.5 …"*; corpo, cabeçalho e rodapé em pt-BR como antes; política de idioma redeclarada (título EN; corpo e textos secundários pt-BR)
+- **Correções aplicadas**: resíduo quebrado `this repository(./)` eliminado; links de docs corrigidos para os nomes reais (`docs_methodology.md`, `docs_reproducibility.md`); árvore com `benchmark/` (15 diretórios); LaTeX reemendado (`\blacksquare`, `\text{…}`)
+- **Alinhamento ao artigo SBC**: seção *"O Estudo Reportado no Manuscrito"* com os desfechos do manuscrito (macro-F1 46,98→49,88 Q4_K_M e 43,22→49,52 UD; sensibilidade ↑ / especificidade 30% e 15%; latência mediana −52,9% e −29,6%; 241 radiografias / 121 pacientes); pilar de treino reescrito com a stack do manuscrito (PyTorch 2.14.1 / Transformers 5.18.0 / PEFT 0.22.0 / bitsandbytes 0.51.0, NF4, 238 módulos textuais, perda só nos tokens da resposta em bf16, 3 épocas, seed 3407, 19.480 exemplos); Unsloth reclassificado como origem da conversão UD; energia por imagem (13,4–15,9 W; 154–170 kJ) adicionada ao pilar de borda
+- `.github/README.md` mantido em paridade byte a byte com o README raiz
+
 ## [0.4.0] - 2026-12-15
 
 ### Changed
