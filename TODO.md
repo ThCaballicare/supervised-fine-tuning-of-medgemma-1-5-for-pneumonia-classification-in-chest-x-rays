@@ -35,5 +35,5 @@
 
 - [ ] Publicar repositório
 - [ ] Criar Release v1.0
-- [ ] Integrar com Zenodo — imagens do BRAX (restrito) só no release **se os termos de redistirbuição permitirem**; caso contrário, release só com manifestos/tabelas/scripts/relatórios
+- [ ] Integrar com Zenodo — release com manifestos de identificadores (CSV/JSON), tabelas, scripts e relatórios; **imagens do BRAX não empacotadas** (política de redistirbuição clara)
 - [ ] Obter DOI

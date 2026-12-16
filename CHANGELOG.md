@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.6] - 2026-12-15
+
+### Changed
+
+- Política de imagens do BRAX (restrito) sem condicionais: menções a distribuição/redistribuição das imagens removidas — publicam-se apenas **manifestos de identificadores (CSV/JSON)** e metadados; `benchmark/README.md` §4 e `TODO.md` (item Zenodo) reescritos
+
 ## [0.3.4] - 2026-12-15
 
 ### Added
