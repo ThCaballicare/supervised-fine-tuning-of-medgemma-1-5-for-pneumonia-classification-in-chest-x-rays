@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.7] - 2026-12-16
+
+### Added
+
+- **`CODE_OF_CONDUCT.md` preenchido** (estava com 0 bytes — placeholder do commit inicial): adaptação pt-BR do **Contributor Covenant v2.1** (compromisso, critérios de participação e de conduta inapta, escopo, escala de aplicação com identidade coletiva `Anonymous`, relato via issues) + seção **"Licenças, Dados e Reuso"** — escopo da MIT (código/scripts/docs), restrições do BRAX (acesso restrito no PhysioNet, imagens nunca distribuídas, manifestos de identificadores, termos do dataset), figuras do artigo (grade `fig_03` com radiografias BRAX), LGPD (execução local, sem nuvem comercial), autores terceiros como dados de corpus e citação ao reutilizar
+- README raiz: link do Código de Conduta em **§6 Links e Referências Rápidas**; `.github/README.md` em paridade
+
 ## [0.4.6] - 2026-12-16
 
 ### Fixed
