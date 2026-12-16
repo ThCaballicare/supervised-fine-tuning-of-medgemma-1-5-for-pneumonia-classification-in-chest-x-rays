@@ -100,6 +100,12 @@ python3 benchmark/scripts/build_fase2_unified_report.py
 
 Notas de engenharia determinísticas (captura via `pty.fork()` porque o `llama-cli` escreve ao `/dev/tty`; rodapé `--perf` para prefill/decode; parser clínico com fallback sem tags `<answer>`, flag `answer_tag_present`) estão documentadas no §4 do compêndio e no relatório operacional.
 
-## 4. Imagens do teste
+## 4. Imagens do teste (dataset restrito — referenciadas, não redistribuídas)
 
-As 241 PNGs (~102 MB) **não são commitadas** no git: são reproduzíveis deterministicamente do BRAX público via `manifests/fase1_test_manifest.csv` (PatientID → hierarquia Study/Series/image), ou disponíveis no release Zenodo (planejado no `TODO.md`).
+O BRAX v1.1.0 é de **acesso restrito** no PhysioNet (credenciamento/termos do dataset), portanto as 241 PNGs do teste **não são commitadas** — nem no git, nem nos zips — e não devem ser redistribuídas. Elas são **referenciadas** e reproduzíveis:
+
+- `manifests/fase1_test_manifest.csv`: `image_id` → `PatientID` → hierarquia Study/Series/image (UIDs) + `PngPath`/`DicomPath` + `AccessionNumber` — cada imagem re-identificável dentro do BRAX local;
+- reconstrução determinística (seed 3407) via `scripts/build_fase1_dataset.py` a partir do BRAX acessado nas condições do PhysioNet;
+- os manifestos da Fase 2 (treino/validação) seguem o mesmo padrão de referência (`PngPath` por linha).
+
+Um eventual release Zenodo só levaria as imagens **se os termos de redistirbuição do BRAX o permitirem** (ver `TODO.md`); metadados, manifestos, tabelas, scripts e relatórios não têm essa restrição.
