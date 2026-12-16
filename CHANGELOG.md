@@ -11,6 +11,7 @@
 
 - Links da tabela em `docs/README.md` corrigidos — os 5 arquivos reais têm prefixo `docs_` (`docs_methodology.md`, `docs_inclusion_criteria.md`, `docs_exclusion_criteria.md`, `docs_environment.md`, `docs_reproducibility.md`)
 - Critério de exclusão em `docs/docs_exclusion_criteria.md` sem AWQ: `quantização (GGUF/AWQ)` → `quantização (GGUF `Q4_K_M`/UD)`, alinhado à prática dos benchmarks
+- Descrição da pasta `environment` na tabela de `docs/README.md` sem AWQ: `GGUF, AWQ` → `GGUF `Q4_K_M`/UD`
 
 ## [0.4.2] - 2026-12-16
 
