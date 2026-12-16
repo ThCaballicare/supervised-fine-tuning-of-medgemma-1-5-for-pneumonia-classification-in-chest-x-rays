@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-13T01:03:48.503749+00:00",
+  "seed": 3407,
+  "stage": "fase2_estagio1",
+  "source_root": "/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0",
+  "master_spreadsheet": "/home/thcaballicare/Documents/physionet.org/files/brax/1.1.0/master_spreadsheet_update.csv",
+  "inputs_sha256": {
+    "master_spreadsheet_update.csv": "a6cc5a881c5bccee128552eb5b7a0b0d54b11fa65044498929a2d5e8896dc790",
+    "excluded_patient_ids.txt": "c46dfa9502550014be5e3d0062915b69d3592f428f024e35dc31f797c96b3a97",
+    "fase1_test_manifest.csv": "b921674316e25b2f1d62774f6fe2d01137ef27c898a5e5286c1bd634446c1981"
+  },
+  "rules": {
+    "positive": "Consolidation==1.0 or Lung Opacity==1.0",
+    "negative": "nenhum rótulo proxy positivo (CONS!=1.0 e OP!=1.0; blank = nao positivo)",
+    "negative_strata": "neg_clean: No Finding==1.0 | neg_other: demais",
+    "ambiguous": "-1.0 (incerteza explicita) em CONS/OP — excluído do SFT efetivo",
+    "confidence": "alta ⇔ pos_both ou neg_clean; media ⇔ pos_single ou neg_other",
+    "ratio_neg_pos_train": 3,
+    "split": "patient-level 90/10, seed 3407"
+  },
+  "counts": {
+    "rows_total": 40967,
+    "rows_in_blacklist": 1370,
+    "rows_outside_missing_png": 2523,
+    "candidates_valid": 37057,
+    "ambiguous_excluded": 17,
+    "scenarios_candidates": {
+      "pos_both": 336,
+      "pos_single": 5031,
+      "neg_clean": 26872,
+      "neg_other": 4818,
+      "ambiguous_cons_or_op": 17
+    },
+    "train_patients": 15398,
+    "val_patients": 1711,
+    "train_rows_final": 19480,
+    "train_positives": 4870,
+    "train_negatives": 14610,
+    "train_negatives_before_subsample": 28519,
+    "train_negatives_clean_kept": 12393,
+    "train_negatives_other_kept": 2217,
+    "val_rows": 3668,
+    "val_positives": 497,
+    "val_negatives": 3171,
+    "ratio_neg_pos_train_achieved": 3.0
+  },
+  "gates": {
+    "blacklist_size_402": true,
+    "test_121_patients_subset_of_blacklist": true,
+    "train_disjoint_from_blacklist": true,
+    "train_disjoint_from_val": true,
+    "all_manifest_pngs_exist": true
+  }
+}

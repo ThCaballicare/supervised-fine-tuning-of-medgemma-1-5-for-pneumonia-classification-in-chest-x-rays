@@ -45,6 +45,8 @@ docs/ (Artigo Final / Dissertação)
 | **`results/tables/`** | Armazena as tabelas finais do artigo formatadas em CSV, Markdown e LaTeX. | Produto do Artigo |
 | **`results/logs/`** | Mantém a rastreabilidade integral, auditoria e histórico de decisões. | Registro Operacional |
 
+**Artefatos do benchmark (Fases 1 e 2):** `tables/table_fase1_*` (zero-shot) e `tables/table_fase2_*` (pós-SFT: métricas oficiais, comparação pareada, McNemar e referência de regra constante); `statistics/fase1_predictions_*` e `statistics/fase2_predictions_*` (241 imagens × 4 configurações); `appendix/` com os zips `jetson_*` (Fase 1), `jetson_*_fase2` e `fase2_sft_training` (Fase 2, via Git LFS) e a 1ª versão do artigo (`MedGemma_SBC_14.12.2026.pdf`). Passo a passo completo de reprodução (amostra BRAX → execução no edge → dataset supervisionado → QLoRA → reavaliação): `docs/docs_reproducibility.md` §4–§5.
+
 ---
 
 ## 3. Síntese das Respostas às Perguntas de Pesquisa (RQs)

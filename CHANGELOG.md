@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.3] - 2026-12-15
+
+### Added
+
+- **Pipeline completo da Fase 2 versionado** (13 scripts, paridade 13/13 por SHA-256 com a árvore de trabalho): `build_fase2_dataset.py`, `build_fase2_examples.py`, `train_fase2_sft.py` (+ `smoke_test_stage3.py`, `check_stage3_multimodal_path.py`), `confirm_checkpoint_f1.py` (+ `run_fase2_confirm_chain.sh`), `merge_adapter.py`, `derive_ud_recipe.py`, `export_fase2_gguf.sh`, `run_fase2_jetson_pair.sh`, `watch_progress_fase2.sh`, `build_training_report.py`
+- Manifestos da Fase 2 em `benchmark/manifests/`: train/val CSV, audit JSON (gates), ambíguos e JSONL de exemplos (27,7 MB + 5,2 MB via Git LFS)
+- `docs/docs_reproducibility.md` **§5 — Reprodutibilidade da Fase 2**: passo a passo de 7 etapas (amostra BRAX → dataset supervisionado → QLoRA → confirmação → exportação → reavaliação no edge → análise), com pré-requisitos, determinismo e nota de proveniência dos pesos
+
+### Changed
+
+- `benchmark/README.md`: árvore de `manifests/` e `scripts/` expandida para o pipeline completo Fase 1 + Fase 2
+- `results/README.md`: parágrafo dos artefatos do benchmark (Fases 1 e 2) com pointer para o guia de reprodução §4–§5
+
 ## [0.3.2] - 2026-12-15
 
 ### Added

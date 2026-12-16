@@ -40,13 +40,22 @@ benchmark/
 ├── manifests/
 │   ├── fase1_test_manifest.csv        # teste oficial (241 linhas)
 │   ├── excluded_patient_ids.txt       # blacklist de 402 PatientIDs (Fase 2 SFT)
-│   └── dataset_audit_summary.json     # auditoria BRAX 325 GB, seed, proporção
-├── scripts/                   # pipeline reprodutível (9 arquivos)
-│   ├── build_fase1_dataset.py         # construção da amostra a partir do BRAX
-│   ├── run_fase1_benchmark.py         # motor do benchmark (pty + parser v2)
-│   ├── rerun_jetson_pair.sh / rerun_jetson_ud_only.sh   # launchers do Jetson
-│   ├── watch_progress.sh              # monitor em tempo real
-│   └── build_*_report.py / build_compendio.py           # geradores dos PDFs
+│   ├── dataset_audit_summary.json     # auditoria BRAX 325 GB, seed, proporção
+│   ├── fase2_train/val_manifest.csv   # dataset supervisionado (19.480 / 3.668)
+│   ├── fase2_examples_*.jsonl         # exemplos de treino/validação (Git LFS)
+│   └── fase2_dataset_audit_summary.json  # gates + funil (40.967 → 37.057)
+├── scripts/                   # pipeline reprodutível (Fase 1 + Fase 2, 26 arquivos)
+│   ├── build_fase1_dataset.py         # Fase 1: amostra a partir do BRAX
+│   ├── run_fase1_benchmark.py         # motor do benchmark (pty + parser v2) — Fase 1 e reavaliação Fase 2
+│   ├── rerun_jetson_pair.sh / rerun_jetson_ud_only.sh / watch_progress.sh   # Fase 1: launchers
+│   ├── build_fase2_dataset.py / build_fase2_examples.py     # Fase 2: dataset + JSONL
+│   ├── train_fase2_sft.py / smoke_test_stage3.py / check_stage3_multimodal_path.py  # QLoRA (est. 3)
+│   ├── confirm_checkpoint_f1.py / run_fase2_confirm_chain.sh  # confirmação por F1 (est. 3b)
+│   ├── merge_adapter.py / derive_ud_recipe.py / export_fase2_gguf.sh  # exportação GGUF (est. 4)
+│   ├── run_fase2_jetson_pair.sh / watch_progress_fase2.sh    # reavaliação no edge (est. 5)
+│   ├── build_fase2_final_report.py / build_fase2_reference_baselines.py
+│   ├── check_fase2_partition_disjoint.py / build_fase2_unified_report.py  # análise (est. 6)
+│   └── build_*_report.py / build_compendio.py / build_training_report.py  # geradores
 └── reports/
     ├── fase1_compendio_unificado.pdf  # ⭐ compêndio único (12 seções)
     ├── fase1_dataset_report.pdf       # preparação da amostra
