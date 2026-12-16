@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """
-import os
 scripts/build_fase2_examples.py — Fase 2, Estágio 2
 Monta os exemplos de treino/validação (JSONL) a partir dos manifestos do Estágio 1:
 
@@ -16,6 +15,7 @@ Monta os exemplos de treino/validação (JSONL) a partir dos manifestos do Está
 Somente stdlib. Criar/arquivar — nada é apagado.
 """
 
+import os
 import csv
 import hashlib
 import json

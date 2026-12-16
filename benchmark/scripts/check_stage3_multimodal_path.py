@@ -10,6 +10,7 @@ Estágio 3, antes do relançamento do treino:
      (pixel_values etc.), com masking conferido por amostra;
   4. custo por amostra → extrapolção do overhead do DataLoader.
 """
+import os
 import inspect
 import json
 import sys
@@ -116,4 +117,3 @@ for workers in (2, 4):
 
 print("\n== CHECK:", "APROVADO" if ok else "COM FALHAS", "==")
 sys.exit(0 if ok else 1)
-import os

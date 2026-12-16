@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.2] - 2026-12-16
+
+### Changed
+
+- **`analysis/scripts/README.md` preenchido** (estava com 0 bytes desde o commit inicial `7c74b6e`): micro-índice pt-BR dos 7 scripts (base/função + requisitos por script) e diagrama do fluxo busca → `juntar_csvs.py` → `combined_search_results.csv` → `gerar_identified.py` → `identified.csv`
+- **Correção de `import os` deslocado** (herança da anonimização, inserido dentro/após docstrings): `gerar_identified.py`, `check_stage3_multimodal_path.py`, `merge_adapter.py`, `build_fase2_examples.py` e `derive_ud_recipe.py` (repo + cópias da árvore, paridade re-verificada por sha256) — os scripts usavam `os.path.expanduser` com o import fora de ordem (`NameError` em runtime); validados por AST (import antes do uso) e `py_compile`
+- Observação: venv de `analysis/scripts/` com numpy sem `libz.so.1` vinculado (problema pré-existente de ambiente, venv untracked)
+
 ## [0.4.1] - 2026-12-15
 
 ### Changed

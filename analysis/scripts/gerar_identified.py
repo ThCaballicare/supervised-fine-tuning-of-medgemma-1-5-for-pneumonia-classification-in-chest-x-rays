@@ -10,6 +10,7 @@ Uso:
     python gerar_identified.py
 """
 
+import os
 import re
 import pandas as pd
 from pathlib import Path
@@ -24,7 +25,6 @@ BASES_CONHECIDAS = ("arxiv", "pubmed", "semanticscholar", "crossref_acm")
 
 def extrair_base_topico(nome_arquivo: str) -> tuple[str, str]:
     """Extrai o nome da base e o tópico de busca a partir do nome do arquivo.
-import os
     Ex.: 'pubmed_2_IA_Radiologia.csv' -> ('pubmed', 'IA_Radiologia')
     """
     padrao = r'^(' + '|'.join(BASES_CONHECIDAS) + r')_\d+_(.+)\.csv$'

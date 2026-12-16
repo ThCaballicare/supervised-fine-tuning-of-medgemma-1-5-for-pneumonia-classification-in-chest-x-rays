@@ -1,11 +1,11 @@
 """
-import os
 Script para unir todos os arquivos .csv de uma pasta em um único arquivo CSV.
 
 Uso:
     python juntar_csvs.py
 """
 
+import os
 import pandas as pd
 from pathlib import Path
 

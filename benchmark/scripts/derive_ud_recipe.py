@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """
-import os
 scripts/derive_ud_recipe.py — Fase 2, Estágio 4 (apoio)
 Extrai, do GGUF UD-Q4_K_XL da Fase 1, o mapa tensor→tipo e emite uma receita
 `--tensor-type-file` para o `llama-quantize` (paridade de receita por construção:
@@ -15,6 +14,7 @@ Uso:
       manifests/ud_tensor_recipe_phase1.txt
 """
 
+import os
 import re
 import struct
 import subprocess

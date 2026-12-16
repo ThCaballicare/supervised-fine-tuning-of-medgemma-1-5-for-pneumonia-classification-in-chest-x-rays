@@ -13,6 +13,7 @@ Uso:
       --out results/fase2_sft/merged_hf
 """
 
+import os
 import argparse
 import json
 from pathlib import Path
@@ -55,5 +56,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-import os
