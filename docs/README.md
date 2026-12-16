@@ -11,11 +11,11 @@ A estrutura de documentos no diretório `docs/` organiza-se de forma modular par
 ```text
 docs/
 ├── README.md                 # Índice e visão geral da documentação
-├── methodology.md            # Metodologia completa da RSL (PRISMA v8 - Saída Dupla)
-├── inclusion_criteria.md     # Critérios de inclusão (CI)
-├── exclusion_criteria.md     # Critérios de exclusão (CE)
-├── environment.md            # Ambiente computacional, hardware edge e software
-└── reproducibility.md        # Guia passo a passo para reprodução do pipeline
+├── docs_methodology.md            # Metodologia completa da RSL (PRISMA v8 - Saída Dupla)
+├── docs_inclusion_criteria.md     # Critérios de inclusão (CI)
+├── docs_exclusion_criteria.md     # Critérios de exclusão (CE)
+├── docs_environment.md            # Ambiente computacional, hardware edge e software
+└── docs_reproducibility.md        # Guia passo a passo para reprodução do pipeline
 ```
 
 ---
@@ -24,11 +24,11 @@ docs/
 
 | Documento                                            | Função e Conteúdo Principal                                                                                                                                                                                                       |
 | :--------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **[`methodology.md`](methodology.md)**               | Descreve o protocolo científico rigoroso adotado, as estratégias de busca nas 5 bases ($B_1$ a $B_5$), o funil de seleção PRISMA 2020 e o modelo de **Saída Dupla** ($N_{f1} = 53$ para Dissertação e $N_{f2} = 2$ para Sistema). |
-| **[`inclusion_criteria.md`](inclusion_criteria.md)** | Detalha os 6 critérios de inclusão ($CI1$ a $CI6$) referentes a arquiteturas VLM multimodais, imagens radiográficas (CXR/BRAX/MIMIC), requisitos de texto completo e métricas relatadas.                                          |
-| **[`exclusion_criteria.md`](exclusion_criteria.md)** | Apresenta os 4 critérios de exclusão ($CE1$ a $CE4$) que eliminam modelos unimodais, domínios não médicos, trabalhos sem dados empíricos e soluções com dependência estrita de nuvem.                                             |
-| **[`environment.md`](environment.md)**               | Especifica o ambiente de hardware (NVIDIA RTX 4090 24GB para treino/host e NVIDIA Jetson Orin Nano 8GB a **25 W (MAXN_SUPER) + jetson_clocks** para borda) e software (`llama.cpp`, GGUF, AWQ, Python 3.12, CUDA).                                              |
-| **[`reproducibility.md`](reproducibility.md)**       | Fornece as instruções determinísticas e comandos para re-executar a coleta, deduplicação, triagem, extração de dados e verificação das equações de consistência.                                                                  |
+| **[`docs_methodology.md`](docs_methodology.md)**               | Descreve o protocolo científico rigoroso adotado, as estratégias de busca nas 5 bases ($B_1$ a $B_5$), o funil de seleção PRISMA 2020 e o modelo de **Saída Dupla** ($N_{f1} = 53$ para Dissertação e $N_{f2} = 2$ para Sistema). |
+| **[`docs_inclusion_criteria.md`](docs_inclusion_criteria.md)** | Detalha os 6 critérios de inclusão ($CI1$ a $CI6$) referentes a arquiteturas VLM multimodais, imagens radiográficas (CXR/BRAX/MIMIC), requisitos de texto completo e métricas relatadas.                                          |
+| **[`docs_exclusion_criteria.md`](docs_exclusion_criteria.md)** | Apresenta os 4 critérios de exclusão ($CE1$ a $CE4$) que eliminam modelos unimodais, domínios não médicos, trabalhos sem dados empíricos e soluções com dependência estrita de nuvem.                                             |
+| **[`docs_environment.md`](docs_environment.md)**               | Especifica o ambiente de hardware (NVIDIA RTX 4090 24GB para treino/host e NVIDIA Jetson Orin Nano 8GB a **25 W (MAXN_SUPER) + jetson_clocks** para borda) e software (`llama.cpp`, GGUF, AWQ, Python 3.12, CUDA).                                              |
+| **[`docs_reproducibility.md`](docs_reproducibility.md)**       | Fornece as instruções determinísticas e comandos para re-executar a coleta, deduplicação, triagem, extração de dados e verificação das equações de consistência.                                                                  |
 
 ---
 

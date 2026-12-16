@@ -25,7 +25,7 @@ Qualquer estudo que apresente **pelo menos uma** das características a seguir �
 
 ### $CE4$ — Dependência Estrita de Nuvem Comercial (Cloud-Only)
 
-- **Descrição:** Soluções que dependem exclusivamente de chamadas de API em nuvem pagas e não permitem ou não discutem a viabilidade de execução offline em hardware de borda (_edge computing_) via `llama.cpp` ou quantização (GGUF/AWQ).
+- **Descrição:** Soluções que dependem exclusivamente de chamadas de API em nuvem pagas e não permitem ou não discutem a viabilidade de execução offline em hardware de borda (_edge computing_) via `llama.cpp` ou quantização (GGUF `Q4_K_M`/UD).
 - **Impacto no Funil:** Justifica a restrição dos estudos de engenharia do sistema ($N_{f2} = 2$) àqueles que comprovam a viabilidade offline sob a **LGPD (Lei nº 13.709/2018)** e limites de **15W**.
 
 ---
